@@ -1,0 +1,3420 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="قسمت صفر آموزش C# — راه‌اندازی، ابزار و شناخت C#، پلتفرم .NET، CLI، NuGet و انتشار">
+<meta name="author" content="مهران غلامی مقدم">
+<title>قسمت 00 — راه‌اندازی، ابزار و شناخت C#</title>
+<link rel="icon" href="mehran-favicon.ico" sizes="any">
+<link rel="canonical" href="https://mehran00programmer.github.io/CSharp-Learning/part-00.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="reading-progress">
+  <div class="reading-progress-bar"></div>
+</div>
+
+<header class="doc-header">
+  <div class="page">
+    <div class="hero-badge">قسمت 00</div>
+    <h1 class="doc-title">راه‌اندازی، ابزار و شناخت <bdi>C#</bdi></h1>
+    <p class="doc-subtitle">
+      در این قسمت ابتدا می‌فهمیم <bdi>C#</bdi> چیست، از کجا آمده و با <bdi>.NET</bdi> چه ارتباطی دارد. بعد ابزارهای کار (<bdi>Visual Studio</bdi>، <bdi>VS Code</bdi>، <bdi>Rider</bdi> و <bdi>dotnet CLI</bdi>) را نصب و با آنها اولین پروژه را می‌سازیم. سپس ساختار پروژه، فایل <bdi>csproj</bdi>، <bdi>NuGet</bdi>، دیباگ، <bdi>Git</bdi>، قراردادهای کدنویسی و در پایان سازوکار <bdi>IL</bdi>، <bdi>JIT</bdi>، <bdi>AOT</bdi> و انتشار برنامه را یاد می‌گیریم.
+    </p>
+
+    <div class="author-card">
+      <div class="author-name">مهران غلامی مقدم</div>
+      <a class="author-link" href="https://github.com/Mehran00programmer" target="_blank" rel="noopener noreferrer" aria-label="گیت‌هاب مهران غلامی مقدم">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        github.com/Mehran00programmer
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <aside class="toc-wrap fade-in">
+    <div class="toc-header">فهرست مطالب این قسمت</div>
+    <ul class="toc-list">
+      <li><a class="toc-link" href="#s1"><span class="num">01</span><span>معرفی زبان برنامه‌نویسی <bdi>C#</bdi></span></a></li>
+      <li><a class="toc-link" href="#s2"><span class="num">02</span><span>تاریخچه و روند تکامل زبان <bdi>C#</bdi></span></a></li>
+      <li><a class="toc-link" href="#s3"><span class="num">03</span><span>معرفی پلتفرم <bdi>.NET</bdi> و ارتباط آن با <bdi>C#</bdi></span></a></li>
+      <li><a class="toc-link" href="#s4"><span class="num">04</span><span>تفاوت <bdi>C#</bdi>، <bdi>.NET</bdi>، <bdi>CLR</bdi> و <bdi>BCL</bdi></span></a></li>
+      <li><a class="toc-link" href="#s5"><span class="num">05</span><span>راه‌اندازی و نصب <bdi>Visual Studio</bdi> / <bdi>VS Code</bdi> / <bdi>Rider</bdi></span></a></li>
+      <li><a class="toc-link" href="#s6"><span class="num">06</span><span>آشنایی با <bdi>SDK</bdi> و <bdi>Runtime</bdi> در <bdi>.NET</bdi></span></a></li>
+      <li><a class="toc-link" href="#s7"><span class="num">07</span><span>آشنایی با دستورهای <bdi>CLI</bdi> دات‌نت (<bdi>dotnet CLI</bdi>)</span></a></li>
+      <li><a class="toc-link" href="#s8"><span class="num">08</span><span>ساخت اولین پروژه‌ی <bdi>Console Application</bdi></span></a></li>
+      <li><a class="toc-link" href="#s9"><span class="num">09</span><span>ساختار <bdi>Project</bdi> و <bdi>Solution</bdi></span></a></li>
+      <li><a class="toc-link" href="#s10"><span class="num">10</span><span>آشنایی با <bdi>Class Library</bdi></span></a></li>
+      <li><a class="toc-link" href="#s11"><span class="num">11</span><span>بررسی فایل‌ها و پوشه‌های پروژه</span></a></li>
+      <li><a class="toc-link" href="#s12"><span class="num">12</span><span>آشنایی با فایل <bdi>csproj</bdi></span></a></li>
+      <li><a class="toc-link" href="#s13"><span class="num">13</span><span>آشنایی با <bdi>MSBuild</bdi></span></a></li>
+      <li><a class="toc-link" href="#s14"><span class="num">14</span><span>آشنایی با <bdi>TFM</bdi> و <bdi>Framework Target</bdi></span></a></li>
+      <li><a class="toc-link" href="#s15"><span class="num">15</span><span>تفاوت <bdi>SDK</bdi>، <bdi>Runtime</bdi> و <bdi>Targeting Pack</bdi></span></a></li>
+      <li><a class="toc-link" href="#s16"><span class="num">16</span><span>آشنایی با <bdi>NuGet</bdi> و مدیریت <bdi>Package</bdi>ها</span></a></li>
+      <li><a class="toc-link" href="#s17"><span class="num">17</span><span><bdi>PackageReference</bdi> و مدیریت نسخه‌ی پکیج‌ها</span></a></li>
+      <li><a class="toc-link" href="#s18"><span class="num">18</span><span>آشنایی با <bdi>Debugging</bdi></span></a></li>
+      <li><a class="toc-link" href="#s19"><span class="num">19</span><span>آشنایی مقدماتی با <bdi>Git</bdi> و <bdi>GitHub</bdi> (اختیاری)</span></a></li>
+      <li><a class="toc-link" href="#s20"><span class="num">20</span><span>قوانین نام‌گذاری و استانداردهای کدنویسی <bdi>C#</bdi></span></a></li>
+      <li><a class="toc-link" href="#s21"><span class="num">21</span><span><bdi>Namespace</bdi> و <bdi>using</bdi></span></a></li>
+      <li><a class="toc-link" href="#s22"><span class="num">22</span><span><bdi>File-scoped Namespace</bdi> و <bdi>Global Using</bdi></span></a></li>
+      <li><a class="toc-link" href="#s23"><span class="num">23</span><span>آشنایی با <bdi>IL</bdi>، <bdi>CLR</bdi>، <bdi>JIT</bdi> و <bdi>AOT</bdi></span></a></li>
+      <li><a class="toc-link" href="#s24"><span class="num">24</span><span>آشنایی با <bdi>Trimming</bdi> و <bdi>Single-file Publishing</bdi></span></a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <section class="section fade-in" id="s1">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 class="section-title">معرفی زبان برنامه‌نویسی <bdi>C#</bdi></h2>
+      </div>
+
+      <p>
+        <strong><bdi>C#</bdi></strong> (بخوانید «سی‌شارپ») یک زبان برنامه‌نویسی <strong>سطح بالا</strong>، <strong>شیءگرا</strong> و <strong>ایمن از نظر نوع داده</strong> است که شرکت مایکروسافت آن را ساخته است. طراح اصلی آن آقای <strong><bdi>Anders Hejlsberg</bdi></strong> است؛ همان کسی که پیش‌تر زبان‌های <bdi>Turbo Pascal</bdi> و <bdi>Delphi</bdi> را هم طراحی کرده بود. نام زبان از «<bdi>C</bdi>» به اضافه علامت «#» ساخته شده است. این علامت در موسیقی به معنای «نیم‌پرده بالاتر» (<bdi>Sharp</bdi>) است و اشاره‌ای دارد به اینکه <bdi>C#</bdi> یک پله از خانواده <bdi>C</bdi> فراتر رفته است.
+      </p>
+
+      <p>
+        وقتی می‌گوییم «سطح بالا»، یعنی دستورهای زبان به زبان انسان نزدیک‌ترند و لازم نیست درباره‌ی ثبات‌های پردازنده یا آدرس‌های حافظه فکر کنیم. وقتی می‌گوییم «ایمن از نظر نوع داده» (<bdi>Type-Safe</bdi>)، یعنی کامپایلر جلوی خیلی از اشتباهات را می‌گیرد؛ مثلاً اگر بخواهید یک متن را در یک متغیر عددی بریزید، برنامه اصلاً کامپایل نمی‌شود و همان لحظه‌ی نوشتن کد، خطا را می‌بینید و نه بعد از اجرا.
+      </p>
+
+      <h3>ویژگی‌های اصلی زبان <bdi>C#</bdi></h3>
+
+      <ul>
+        <li><strong>شیءگرا:</strong> برنامه از «کلاس» و «شیء» ساخته می‌شود. کلاس‌ها قالب هستند و اشیا نمونه‌هایی از آن قالب‌اند. (در بخش ۲ به‌طور کامل می‌خوانیم.)</li>
+        <li><strong><bdi>Strongly Typed</bdi>:</strong> هر متغیر یک نوع مشخص دارد و کامپایلر سازگاری انواع را بررسی می‌کند.</li>
+        <li><strong>مدیریت‌شده (<bdi>Managed</bdi>):</strong> مدیریت حافظه را سیستم <bdi>Garbage Collector</bdi> انجام می‌دهد و شما مجبور نیستید حافظه را دستی آزاد کنید.</li>
+        <li><strong>کامپایلی:</strong> کد شما ابتدا به یک زبان میانی به نام <bdi>IL</bdi> تبدیل می‌شود و سپس هنگام اجرا به کد ماشین ترجمه می‌شود. (در مبحث ۲۳ توضیح می‌دهیم.)</li>
+        <li><strong>چندسکویی (<bdi>Cross-Platform</bdi>):</strong> برنامه‌های <bdi>C#</bdi> روی ویندوز، لینوکس و <bdi>macOS</bdi> اجرا می‌شوند.</li>
+        <li><strong>متن‌باز:</strong> کامپایلر (<bdi>Roslyn</bdi>)، زمان اجرا و کتابخانه‌های اصلی در گیت‌هاب در دسترس هستند.</li>
+        <li><strong>چند‌الگویی (<bdi>Multi-Paradigm</bdi>):</strong> علاوه بر شیءگرایی، از برنامه‌نویسی تابعی، ناهمگام (<bdi>async/await</bdi>) و عمومی (<bdi>Generics</bdi>) هم پشتیبانی می‌کند.</li>
+        <li><strong>در حال تکامل سریع:</strong> هر سال یک نسخه‌ی جدید با قابلیت‌های تازه منتشر می‌شود.</li>
+      </ul>
+
+      <h3><bdi>C#</bdi> را در چه کارهایی به کار می‌برند؟</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>حوزه</th><th>ابزار یا فریم‌ورک</th><th>مثال</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>وب و <bdi>API</bdi></td><td><bdi>ASP.NET Core</bdi></td><td>سایت فروشگاهی، سرویس‌های بک‌اند، <bdi>REST API</bdi></td></tr>
+            <tr><td>دسکتاپ</td><td><bdi>WPF</bdi>، <bdi>Windows Forms</bdi>، <bdi>MAUI</bdi></td><td>نرم‌افزار حسابداری، ابزارهای سازمانی</td></tr>
+            <tr><td>موبایل</td><td><bdi>MAUI</bdi></td><td>اپلیکیشن اندروید و <bdi>iOS</bdi> با یک کد مشترک</td></tr>
+            <tr><td>بازی‌سازی</td><td><bdi>Unity</bdi></td><td>بازی‌های موبایل، کامپیوتر و کنسول</td></tr>
+            <tr><td>ابر و میکروسرویس</td><td><bdi>Azure Functions</bdi>، <bdi>Worker Service</bdi></td><td>پردازش پس‌زمینه، سرویس‌های مقیاس‌پذیر</td></tr>
+            <tr><td>هوش مصنوعی و داده</td><td><bdi>ML.NET</bdi>، کتابخانه‌های هوش مصنوعی دات‌نت</td><td>مدل‌های پیش‌بینی و پردازش داده</td></tr>
+            <tr><td>ابزار خط فرمان</td><td><bdi>Console</bdi>، <bdi>dotnet tool</bdi></td><td>ابزارهای کمکی برنامه‌نویسان</td></tr>
+            <tr><td>اینترنت اشیا</td><td><bdi>.NET IoT Libraries</bdi></td><td>کار با حسگرها روی <bdi>Raspberry Pi</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          در این جزوه فقط خودِ زبان <bdi>C#</bdi> و کتابخانه‌های استاندارد آن را یاد می‌گیریم. <bdi>ASP.NET Core</bdi>، <bdi>Entity Framework</bdi> و <bdi>SQL Server</bdi> خارج از محدوده‌ی این جزوه هستند و در جزوه‌ی جداگانه‌ی <bdi>ASP.NET Core</bdi> بررسی می‌شوند.
+        </p>
+      </div>
+
+      <h3>اولین نگاه به یک برنامه <bdi>C#</bdi></h3>
+
+      <p>
+        قبل از اینکه وارد جزئیات شویم، ساده‌ترین برنامه‌ی ممکن را ببینید. فعلاً لازم نیست همه‌چیز را بفهمید؛ هر خط را در همین بخش و بخش‌های بعدی توضیح می‌دهیم.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — Program.cs</span>
+        </div>
+        <pre><span class="cls">Console</span>.WriteLine(<span class="str">&quot;سلام دنیا!&quot;</span>);
+<span class="cls">Console</span>.WriteLine(<span class="str">&quot;خوش آمدید به دنیای C#&quot;</span>);</pre>
+      </div>
+
+      <p>
+        همین دو خط یک برنامه‌ی کامل است. <code>Console</code> یک کلاس آماده از کتابخانه‌ی استاندارد است و متد <code>WriteLine</code> متنی را که به آن می‌دهید در پنجره‌ی خروجی چاپ می‌کند و به خط بعد می‌رود.
+      </p>
+
+      <h3>مقایسه کوتاه با چند زبان دیگر</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>معیار</th><th><bdi>C#</bdi></th><th><bdi>Java</bdi></th><th><bdi>Python</bdi></th><th><bdi>C++</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>نوع‌دهی</td><td>ایستا و قوی</td><td>ایستا و قوی</td><td>پویا</td><td>ایستا</td></tr>
+            <tr><td>اجرا</td><td><bdi>IL</bdi> و <bdi>JIT</bdi> یا <bdi>AOT</bdi></td><td>بایت‌کد و <bdi>JVM</bdi></td><td>مفسر</td><td>کد ماشین مستقیم</td></tr>
+            <tr><td>مدیریت حافظه</td><td>خودکار (<bdi>GC</bdi>)</td><td>خودکار (<bdi>GC</bdi>)</td><td>خودکار</td><td>دستی</td></tr>
+            <tr><td>سرعت یادگیری</td><td>متوسط</td><td>متوسط</td><td>آسان</td><td>سخت</td></tr>
+            <tr><td>کاربرد اصلی</td><td>وب، دسکتاپ، بازی، ابر</td><td>سازمانی، اندروید، وب</td><td>داده، هوش مصنوعی، اسکریپت</td><td>سیستم، بازی، سخت‌افزار</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          <bdi>C#</bdi> زبانی مدرن، ایمن و همه‌منظوره است که ابزارهای بسیار خوب و جامعه‌ی بزرگی دارد. اگر بخواهید در دنیای <bdi>.NET</bdi> کار کنید یا بازی با <bdi>Unity</bdi> بسازید، <bdi>C#</bdi> انتخاب اصلی شماست.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s2">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 class="section-title">تاریخچه و روند تکامل زبان <bdi>C#</bdi></h2>
+      </div>
+
+      <p>
+        تاریخچه‌ی <bdi>C#</bdi> به پایان دهه‌ی ۱۹۹۰ برمی‌گردد. در آن زمان مایکروسافت نیاز داشت زبانی بسازد که هم قدرت <bdi>C++</bdi> را داشته باشد و هم مثل <bdi>Visual Basic</bdi> ساده باشد و هم برای ساخت برنامه‌های تحت وب و کامپوننت‌محور مناسب باشد. پروژه‌ای داخلی با نام رمز <strong><bdi>Cool</bdi></strong> (مخفف <bdi>C-like Object Oriented Language</bdi>) شروع شد. بعدها به دلایل برندسازی نام آن به <bdi>C#</bdi> تغییر کرد.
+      </p>
+
+      <h3>مهم‌ترین نقاط عطف</h3>
+
+      <ul>
+        <li><strong>سال ۲۰۰۰:</strong> مایکروسافت در کنفرانس <bdi>PDC</bdi> زبان <bdi>C#</bdi> و پلتفرم <bdi>.NET</bdi> را معرفی کرد.</li>
+        <li><strong>سال ۲۰۰۲:</strong> انتشار <bdi>C# 1.0</bdi> همراه با <bdi>.NET Framework 1.0</bdi> و <bdi>Visual Studio .NET</bdi>.</li>
+        <li><strong>سال‌های ۲۰۰۲ و ۲۰۰۳:</strong> زبان به‌عنوان استاندارد بین‌المللی ثبت شد (<bdi>ECMA-334</bdi> و بعد <bdi>ISO/IEC 23270</bdi>).</li>
+        <li><strong>سال ۲۰۱۴:</strong> کامپایلر <bdi>Roslyn</bdi> (نوشته‌شده با خود <bdi>C#</bdi>) متن‌باز شد و مایکروسافت اعلام کرد دات‌نت را متن‌باز می‌کند.</li>
+        <li><strong>سال ۲۰۱۶:</strong> انتشار <bdi>.NET Core 1.0</bdi>؛ نسخه‌ی چندسکویی و متن‌باز دات‌نت.</li>
+        <li><strong>سال ۲۰۲۰:</strong> انتشار <bdi>.NET 5</bdi> که <bdi>.NET Core</bdi> و <bdi>.NET Framework</bdi> را زیر یک نام یکپارچه کرد (کلمه‌ی «<bdi>Core</bdi>» از نام حذف شد).</li>
+        <li><strong>از سال ۲۰۲۰ به بعد:</strong> هر سال در ماه نوامبر یک نسخه‌ی جدید دات‌نت و یک نسخه‌ی جدید <bdi>C#</bdi> منتشر می‌شود.</li>
+      </ul>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          پیش از <bdi>.NET 5</bdi> نسخه‌ی قدیمی با نام <bdi>.NET Framework</bdi> فقط روی ویندوز اجرا می‌شد و آخرین نسخه‌ی آن، یعنی ۴٫۸، فقط نگهداری می‌شود و قابلیت جدید نمی‌گیرد. برای هر پروژه‌ی جدید از <bdi>.NET</bdi> مدرن استفاده کنید.
+        </p>
+      </div>
+
+      <h3>تکامل نسخه‌های <bdi>C#</bdi></h3>
+
+      <p>
+        جدول زیر مهم‌ترین قابلیتی را که هر نسخه به زبان اضافه کرد نشان می‌دهد. لازم نیست الان همه را حفظ کنید؛ همه‌ی این قابلیت‌ها در بخش‌های بعدی با مثال توضیح داده می‌شوند و این جدول فقط یک نقشه‌ی کلی است.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>نسخه</th><th>سال</th><th>همراه با</th><th>قابلیت‌های شاخص</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>C# 1.0</bdi></td><td>۲۰۰۲</td><td><bdi>.NET Framework 1.0</bdi></td><td>کلاس، ارث‌بری، <bdi>Interface</bdi>، <bdi>Delegate</bdi>، <bdi>Event</bdi>، <bdi>Property</bdi></td></tr>
+            <tr><td><bdi>C# 2.0</bdi></td><td>۲۰۰۵</td><td><bdi>.NET Framework 2.0</bdi></td><td><bdi>Generics</bdi>، <bdi>Nullable Types</bdi>، <bdi>Iterators</bdi>، <bdi>Anonymous Methods</bdi>، <bdi>Partial Classes</bdi></td></tr>
+            <tr><td><bdi>C# 3.0</bdi></td><td>۲۰۰۷</td><td><bdi>.NET Framework 3.5</bdi></td><td><bdi>LINQ</bdi>، <bdi>Lambda</bdi>، <bdi>Extension Methods</bdi>، <bdi>var</bdi>، <bdi>Auto-Properties</bdi>، <bdi>Object Initializers</bdi></td></tr>
+            <tr><td><bdi>C# 4.0</bdi></td><td>۲۰۱۰</td><td><bdi>.NET Framework 4.0</bdi></td><td><bdi>dynamic</bdi>، پارامترهای نام‌دار و اختیاری، <bdi>Covariance</bdi> و <bdi>Contravariance</bdi></td></tr>
+            <tr><td><bdi>C# 5.0</bdi></td><td>۲۰۱۲</td><td><bdi>.NET Framework 4.5</bdi></td><td><bdi>async</bdi> و <bdi>await</bdi></td></tr>
+            <tr><td><bdi>C# 6.0</bdi></td><td>۲۰۱۵</td><td><bdi>.NET Framework 4.6</bdi></td><td>کامپایلر <bdi>Roslyn</bdi>، <bdi>String Interpolation</bdi>، <code>?.</code>، <code>nameof</code>، <bdi>Expression-bodied Members</bdi></td></tr>
+            <tr><td><bdi>C# 7.x</bdi></td><td>۲۰۱۷ تا ۲۰۱۸</td><td><bdi>.NET Framework 4.7</bdi></td><td><bdi>Tuples</bdi>، <bdi>Pattern Matching</bdi> اولیه، <code>out var</code>، <bdi>Local Functions</bdi>، <bdi>ref locals</bdi></td></tr>
+            <tr><td><bdi>C# 8.0</bdi></td><td>۲۰۱۹</td><td><bdi>.NET Core 3.0</bdi></td><td><bdi>Nullable Reference Types</bdi>، <bdi>Async Streams</bdi>، <bdi>Ranges</bdi> و <bdi>Indices</bdi>، <bdi>Switch Expressions</bdi>، <bdi>Default Interface Methods</bdi>، <bdi>using declaration</bdi></td></tr>
+            <tr><td><bdi>C# 9.0</bdi></td><td>۲۰۲۰</td><td><bdi>.NET 5</bdi></td><td><bdi>Records</bdi>، <bdi>init</bdi>، <bdi>Top-level Statements</bdi>، <bdi>Target-typed new</bdi>، الگوهای رابطه‌ای</td></tr>
+            <tr><td><bdi>C# 10</bdi></td><td>۲۰۲۱</td><td><bdi>.NET 6</bdi></td><td><bdi>File-scoped Namespace</bdi>، <bdi>Global Using</bdi>، <bdi>Record Struct</bdi></td></tr>
+            <tr><td><bdi>C# 11</bdi></td><td>۲۰۲۲</td><td><bdi>.NET 7</bdi></td><td><bdi>Raw String Literals</bdi>، <bdi>Required Members</bdi>، <bdi>List Patterns</bdi>، <bdi>Generic Math</bdi>، <bdi>UTF-8 Literals</bdi></td></tr>
+            <tr><td><bdi>C# 12</bdi></td><td>۲۰۲۳</td><td><bdi>.NET 8</bdi> (<bdi>LTS</bdi>)</td><td><bdi>Primary Constructors</bdi>، <bdi>Collection Expressions</bdi>، <bdi>Inline Arrays</bdi>، پارامتر پیش‌فرض در <bdi>Lambda</bdi></td></tr>
+            <tr><td><bdi>C# 13</bdi></td><td>۲۰۲۴</td><td><bdi>.NET 9</bdi></td><td><bdi>params Collections</bdi>، <bdi>System.Threading.Lock</bdi>، <bdi>Partial Properties</bdi></td></tr>
+            <tr><td><bdi>C# 14</bdi></td><td>۲۰۲۵</td><td><bdi>.NET 10</bdi> (<bdi>LTS</bdi>)</td><td><bdi>Extension Members</bdi>، کلمه‌ی کلیدی <code>field</code>، <bdi>Null-conditional Assignment</bdi>، <bdi>Partial Events</bdi> و <bdi>Constructors</bdi></td></tr>
+            <tr><td><bdi>C# 15</bdi></td><td>۲۰۲۶</td><td><bdi>.NET 11</bdi> (<bdi>STS</bdi>)</td><td><bdi>Union Types</bdi>، <bdi>Closed Hierarchies</bdi>، <bdi>Collection Expression Arguments</bdi>، <bdi>Extension Indexers</bdi>، <bdi>Labeled break/continue</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-label">توجه</span>
+        <p>
+          قابلیت‌هایی که هنوز در حالت <bdi>Preview</bdi> هستند (مثل حالت ایمنی حافظه در <bdi>C# 15</bdi>) باید از قابلیت‌های پایدار جدا شوند. در این جزوه هر جا به یک قابلیت پیش‌نمایشی برسیم، صریحاً مشخص می‌کنیم.
+        </p>
+      </div>
+
+      <h3>تکامل نسخه‌های دات‌نت مدرن</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>نسخه</th><th>سال</th><th>نوع پشتیبانی</th><th>نکته</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>.NET Core 1.0</bdi></td><td>۲۰۱۶</td><td>قدیمی</td><td>اولین نسخه‌ی چندسکویی و متن‌باز</td></tr>
+            <tr><td><bdi>.NET Core 3.1</bdi></td><td>۲۰۱۹</td><td>قدیمی (<bdi>LTS</bdi>)</td><td>پشتیبانی از <bdi>WPF</bdi> و <bdi>WinForms</bdi> روی ویندوز</td></tr>
+            <tr><td><bdi>.NET 5</bdi></td><td>۲۰۲۰</td><td>قدیمی</td><td>یکپارچه‌سازی نام</td></tr>
+            <tr><td><bdi>.NET 6</bdi></td><td>۲۰۲۱</td><td>قدیمی (<bdi>LTS</bdi>)</td><td>پروژه‌های <bdi>Minimal</bdi> و <bdi>Hot Reload</bdi></td></tr>
+            <tr><td><bdi>.NET 8</bdi></td><td>۲۰۲۳</td><td>پایان پشتیبانی نوامبر ۲۰۲۶</td><td>نسخه‌ی <bdi>LTS</bdi> پرکاربرد</td></tr>
+            <tr><td><bdi>.NET 9</bdi></td><td>۲۰۲۴</td><td>پایان پشتیبانی نوامبر ۲۰۲۶</td><td>نسخه‌ی <bdi>STS</bdi></td></tr>
+            <tr><td><bdi>.NET 10</bdi></td><td>۲۰۲۵</td><td><bdi>LTS</bdi> — پشتیبانی تا نوامبر ۲۰۲۸</td><td>پیشنهاد اصلی برای پروژه‌های بلندمدت</td></tr>
+            <tr><td><bdi>.NET 11</bdi></td><td>نوامبر ۲۰۲۶</td><td><bdi>STS</bdi> — دو سال پشتیبانی</td><td>همراه با <bdi>C# 15</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <bdi>LTS</bdi> یعنی <bdi>Long Term Support</bdi> (پشتیبانی بلندمدت، سه سال) و <bdi>STS</bdi> یعنی <bdi>Standard Term Support</bdi> (پشتیبانی استاندارد، دو سال). هر دو نوع از نظر کیفیت و به‌روزرسانی امنیتی یکسان هستند و فقط طول دوره‌ی پشتیبانی فرق دارد.
+      </p>
+
+      <div class="callout key">
+        <span class="callout-label">کدام نسخه را یاد بگیریم؟</span>
+        <p>
+          برای یادگیری، روی <bdi>.NET 10</bdi> (نسخه‌ی <bdi>LTS</bdi> و <bdi>C# 14</bdi>) یا <bdi>.NET 11</bdi> (و <bdi>C# 15</bdi>) تمرکز کنید. بیشتر مثال‌های این جزوه روی هر دو اجرا می‌شوند و هر جا قابلیتی مخصوص یک نسخه باشد، نسخه‌ی آن را ذکر می‌کنیم.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s3">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 class="section-title">معرفی پلتفرم <bdi>.NET</bdi> و ارتباط آن با <bdi>C#</bdi></h2>
+      </div>
+
+      <p>
+        اگر <bdi>C#</bdi> را مثل یک «زبان گفتگو» بدانیم، <bdi>.NET</bdi> مثل «کشوری» است که این زبان در آن صحبت می‌شود و همه‌ی امکانات زندگی، از جاده و برق تا اداره‌ها را فراهم می‌کند. پس <bdi>.NET</bdi> فقط یک زبان نیست؛ یک <strong>پلتفرم توسعه</strong> کامل است.
+      </p>
+
+      <h3>اجزای پلتفرم <bdi>.NET</bdi></h3>
+
+      <ul>
+        <li><strong>زبان‌ها:</strong> <bdi>C#</bdi> (محبوب‌ترین)، <bdi>F#</bdi> (تابعی) و <bdi>Visual Basic</bdi>. همه به یک زبان میانی یکسان (<bdi>IL</bdi>) کامپایل می‌شوند.</li>
+        <li><strong>کامپایلرها:</strong> <bdi>Roslyn</bdi> برای <bdi>C#</bdi> و <bdi>VB</bdi>، و کامپایلر مخصوص <bdi>F#</bdi>.</li>
+        <li><strong>محیط اجرا (<bdi>Runtime</bdi>):</strong> <bdi>CoreCLR</bdi> که کد را اجرا می‌کند، حافظه را مدیریت می‌کند و ایمنی را تضمین می‌کند.</li>
+        <li><strong>کتابخانه‌ی کلاس پایه (<bdi>BCL</bdi>):</strong> هزاران کلاس آماده برای کار با فایل، متن، تاریخ، شبکه، رمزنگاری و غیره.</li>
+        <li><strong>ابزارها:</strong> <bdi>.NET SDK</bdi> شامل <bdi>CLI</bdi>، <bdi>MSBuild</bdi>، <bdi>NuGet</bdi> و قالب‌های پروژه.</li>
+        <li><strong>مدل‌های برنامه (<bdi>Workloads</bdi>):</strong> <bdi>ASP.NET Core</bdi> برای وب، <bdi>MAUI</bdi> برای موبایل، <bdi>WPF</bdi> و <bdi>WinForms</bdi> برای دسکتاپ ویندوز، <bdi>Blazor</bdi> و غیره.</li>
+      </ul>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="اجزای پلتفرم دات‌نت"><text x="350" y="28" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="700">ساختار پلتفرم .NET</text><rect x="60" y="48" width="580" height="70" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/><text x="350.0" y="82.0" text-anchor="middle" fill="#58a6ff" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">مدل‌های برنامه</text><text x="350.0" y="101.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">ASP.NET Core · MAUI · WPF · WinForms · Blazor · Worker Service</text><rect x="60" y="134" width="580" height="70" rx="10" fill="#161b22" stroke="#d29922" stroke-width="2"/><text x="350.0" y="168.0" text-anchor="middle" fill="#d29922" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">زبان‌ها و کامپایلرها</text><text x="350.0" y="187.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">C# · F# · VB.NET — با کامپایلر Roslyn</text><rect x="60" y="220" width="580" height="70" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/><text x="350.0" y="254.0" text-anchor="middle" fill="#3fb950" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">کتابخانه‌ی کلاس پایه (BCL)</text><text x="350.0" y="273.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">File · String · LINQ · Collections · Threading · JSON ...</text><rect x="60" y="306" width="580" height="70" rx="10" fill="#161b22" stroke="#f85149" stroke-width="2"/><text x="350.0" y="340.0" text-anchor="middle" fill="#f85149" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">محیط اجرا (CLR / CoreCLR)</text><text x="350.0" y="359.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">JIT · Garbage Collector · Type Safety · Exception Handling</text></svg>
+        <div class="diagram-caption">
+          هر لایه روی لایه‌ی پایین‌تر سوار است؛ برنامه‌ی شما در بالاترین لایه نوشته می‌شود
+        </div>
+      </div>
+
+      <h3>پیاده‌سازی‌های مختلف <bdi>.NET</bdi></h3>
+
+      <p>
+        «<bdi>.NET</bdi>» فقط یک محصول نیست و چند پیاده‌سازی دارد که با اسم‌های مشابه گیج‌کننده می‌شوند:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>پیاده‌سازی</th><th>وضعیت</th><th>سیستم‌عامل</th><th>توضیح</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>.NET</bdi> (مدرن)</td><td>فعال</td><td>ویندوز، لینوکس، <bdi>macOS</bdi></td><td>از <bdi>.NET 5</bdi> به بعد؛ همان چیزی که باید برای پروژه‌ی جدید انتخاب کنید</td></tr>
+            <tr><td><bdi>.NET Framework</bdi></td><td>فقط نگهداری</td><td>فقط ویندوز</td><td>نسخه‌ی قدیمی تا ۴٫۸؛ مخصوص برنامه‌های قدیمی</td></tr>
+            <tr><td><bdi>Mono</bdi></td><td>فعال (در موارد خاص)</td><td>چندسکویی</td><td>اجرای سبک؛ در <bdi>Unity</bdi> و برخی ابزارها استفاده می‌شود</td></tr>
+            <tr><td><bdi>.NET Standard</bdi></td><td>قدیمی</td><td>—</td><td>یک «قرارداد» برای اشتراک کد بین <bdi>Framework</bdi> و <bdi>Core</bdi>؛ امروز لازم نیست مگر برای کتابخانه‌های قدیمی</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-label">توصیه</span>
+        <p>
+          هر وقت در اینترنت به مطلبی درباره‌ی <bdi>.NET Core</bdi> برخوردید، بدانید که همان <bdi>.NET</bdi> مدرن است. اما <bdi>.NET Framework</bdi> چیز دیگری است. هنگام جست‌وجو و استفاده از آموزش‌ها همیشه مطمئن شوید با کدام یک سروکار دارید.
+        </p>
+      </div>
+
+      <h3>رابطه‌ی <bdi>C#</bdi> و <bdi>.NET</bdi></h3>
+
+      <p>
+        <bdi>C#</bdi> زبانی است که شما با آن کد می‌نویسید و <bdi>.NET</bdi> چیزی است که کد شما را اجرا می‌کند و همه‌ی ابزارهای آماده را به شما می‌دهد. وقتی در <bdi>C#</bdi> می‌نویسید <code>Console.WriteLine</code>، کلاس <code>Console</code> متعلق به زبان نیست؛ بخشی از <bdi>BCL</bdi> در پلتفرم <bdi>.NET</bdi> است. همین‌طور مدیریت حافظه و <bdi>async</bdi> بودن عملیات در واقع کار <bdi>Runtime</bdi> است و زبان فقط دستور آن را می‌دهد.
+      </p>
+
+      <p>
+        نکته‌ی جالب این است که قوانین زبان <bdi>C#</bdi> از <bdi>.NET</bdi> مستقل تعریف شده‌اند (استاندارد <bdi>ECMA-334</bdi>)، اما در عمل هر نسخه‌ی <bdi>C#</bdi> به یک نسخه‌ی مشخص از <bdi>.NET</bdi> گره خورده است و بعضی قابلیت‌های زبان فقط وقتی کار می‌کنند که زمان اجرا از آنها پشتیبانی کند.
+      </p>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          <bdi>.NET</bdi> یک پلتفرم است و <bdi>C#</bdi> محبوب‌ترین زبان این پلتفرم. برنامه‌ی شما با <bdi>C#</bdi> نوشته می‌شود، با <bdi>Roslyn</bdi> به <bdi>IL</bdi> کامپایل می‌شود و با <bdi>CLR</bdi> و کمک <bdi>BCL</bdi> اجرا می‌شود.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s4">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2 class="section-title">تفاوت <bdi>C#</bdi>، <bdi>.NET</bdi>، <bdi>CLR</bdi> و <bdi>BCL</bdi></h2>
+      </div>
+
+      <p>
+        این چهار اصطلاح (<bdi>C#</bdi>، <bdi>.NET</bdi>، <bdi>CLR</bdi> و <bdi>BCL</bdi>) در همه‌ی منابع تکرار می‌شوند و تازه‌کارها معمولاً آنها را با هم قاطی می‌کنند. بیایید با یک مثال ملموس تفکیکشان کنیم: تصور کنید یک رستوران دارید.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>اصطلاح</th><th>تشبیه رستوران</th><th>نقش واقعی</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>C#</bdi></td><td>دستور پخت و زبانی که آشپز با آن دستور را می‌نویسد</td><td>زبان برنامه‌نویسی؛ قواعد نوشتن کد</td></tr>
+            <tr><td><bdi>BCL</bdi></td><td>مواد اولیه و وسایل آماده‌ی آشپزخانه (چاقو، قابلمه، ادویه)</td><td>کتابخانه‌ی کلاس‌های آماده</td></tr>
+            <tr><td><bdi>CLR</bdi></td><td>آشپز اصلی که دستور را اجرا می‌کند و کیفیت و نظافت را کنترل می‌کند</td><td>محیط اجرا، حافظه و ایمنی</td></tr>
+            <tr><td><bdi>.NET</bdi></td><td>کل رستوران: آشپزخانه، آشپز، مواد و ابزار</td><td>پلتفرم کامل</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>تعریف دقیق هر کدام</h3>
+
+      <h4>زبان <bdi>C#</bdi></h4>
+
+      <p>
+        مجموعه‌ی قواعد نوشتاری (<bdi>Syntax</bdi>) و معنایی (<bdi>Semantics</bdi>). مثلاً اینکه <code>int x = 5;</code> یعنی یک متغیر عدد صحیح بساز. خودِ زبان نمی‌داند فایل چیست یا چطور به اینترنت وصل شویم؛ برای این کارها به <bdi>BCL</bdi> نیاز دارد.
+      </p>
+
+      <h4><bdi>CLR</bdi> (<bdi>Common Language Runtime</bdi>)</h4>
+
+      <p>
+        هسته‌ی محیط اجرا. وظایف آن عبارت‌اند از: تبدیل <bdi>IL</bdi> به کد ماشین با <bdi>JIT</bdi>، مدیریت حافظه با <bdi>Garbage Collector</bdi>، بررسی ایمنی انواع، مدیریت استثناها (<bdi>Exceptions</bdi>)، مدیریت نخ‌ها (<bdi>Threads</bdi>) و ارتباط با کدهای بومی. در <bdi>.NET</bdi> مدرن پیاده‌سازی آن <bdi>CoreCLR</bdi> نام دارد.
+      </p>
+
+      <h4><bdi>BCL</bdi> (<bdi>Base Class Library</bdi>)</h4>
+
+      <p>
+        مجموعه‌ی کلاس‌ها و نوع‌های آماده که همراه دات‌نت می‌آید. فضای نام‌هایی مثل <code>System</code>، <code>System.IO</code>، <code>System.Collections.Generic</code>، <code>System.Linq</code>، <code>System.Text.Json</code> و <code>System.Threading.Tasks</code> بخشی از آن هستند. (بخش ۱۱ را به همین کتابخانه اختصاص داده‌ایم.)
+      </p>
+
+      <h4><bdi>.NET</bdi></h4>
+
+      <p>
+        کل بسته: زبان‌ها، کامپایلرها، <bdi>CLR</bdi>، <bdi>BCL</bdi>، <bdi>SDK</bdi> و ابزارها و مدل‌های برنامه.
+      </p>
+
+      <h3>مفاهیم وابسته</h3>
+
+      <ul>
+        <li><strong><bdi>CTS</bdi> (<bdi>Common Type System</bdi>):</strong> مجموعه‌ی قواعد مشترک برای نوع‌های داده در همه‌ی زبان‌های دات‌نت. به همین دلیل <code>int</code> در <bdi>C#</bdi> و <code>Integer</code> در <bdi>VB</bdi> هر دو همان <code>System.Int32</code> هستند.</li>
+        <li><strong><bdi>CLS</bdi> (<bdi>Common Language Specification</bdi>):</strong> زیرمجموعه‌ای از قابلیت‌ها که اگر رعایت شود، کتابخانه‌ی شما از همه‌ی زبان‌های دات‌نت قابل استفاده است.</li>
+        <li><strong><bdi>Assembly</bdi>:</strong> واحد توزیع و اجرا؛ معمولاً یک فایل <code>.dll</code> یا <code>.exe</code> که شامل <bdi>IL</bdi> و متادیتاست.</li>
+        <li><strong><bdi>Metadata</bdi>:</strong> اطلاعات توصیفی درون <bdi>Assembly</bdi> درباره‌ی نوع‌ها، متدها و وابستگی‌ها که <bdi>Reflection</bdi> هم از آن استفاده می‌کند.</li>
+      </ul>
+
+      <h3>مسیر یک برنامه از کد تا اجرا</h3>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مسیر کامپایل و اجرای برنامه C#"><text x="350" y="26" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="700">از کد تا اجرا</text><rect x="20" y="60" width="140" height="70" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/><text x="90.0" y="94.0" text-anchor="middle" fill="#58a6ff" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">کد C#</text><text x="90.0" y="113.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">Program.cs</text><rect x="190" y="60" width="140" height="70" rx="10" fill="#161b22" stroke="#d29922" stroke-width="2"/><text x="260.0" y="94.0" text-anchor="middle" fill="#d29922" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">کامپایلر Roslyn</text><text x="260.0" y="113.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">ترجمه به IL</text><rect x="360" y="60" width="140" height="70" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/><text x="430.0" y="94.0" text-anchor="middle" fill="#3fb950" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">Assembly</text><text x="430.0" y="113.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">IL + Metadata (.dll)</text><rect x="530" y="60" width="150" height="70" rx="10" fill="#161b22" stroke="#f85149" stroke-width="2"/><text x="605.0" y="94.0" text-anchor="middle" fill="#f85149" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">CLR / JIT</text><text x="605.0" y="113.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">کد ماشین</text><line x1="160" y1="95" x2="190" y2="95" stroke="#6e7681" stroke-width="2"/><line x1="330" y1="95" x2="360" y2="95" stroke="#6e7681" stroke-width="2"/><line x1="500" y1="95" x2="530" y2="95" stroke="#6e7681" stroke-width="2"/><rect x="160" y="180" width="380" height="56" rx="10" fill="#161b22" stroke="#8b949e" stroke-width="2"/><text x="350.0" y="207.0" text-anchor="middle" fill="#8b949e" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">پردازنده و سیستم‌عامل</text><text x="350.0" y="226.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">اجرای نهایی روی سخت‌افزار</text><line x1="605" y1="130" x2="605" y2="208" stroke="#6e7681" stroke-width="2"/><line x1="605" y1="208" x2="540" y2="208" stroke="#6e7681" stroke-width="2"/></svg>
+        <div class="diagram-caption">
+          کد <bdi>C#</bdi> ابتدا به <bdi>IL</bdi> تبدیل می‌شود و در زمان اجرا <bdi>CLR</bdi> آن را به کد ماشین ترجمه می‌کند
+        </div>
+      </div>
+
+      <ol class="flow">
+        <li>
+          <strong>نوشتن کد</strong>
+          <span>شما فایل‌های <code>.cs</code> را می‌نویسید.</span>
+        </li>
+        <li>
+          <strong>کامپایل</strong>
+          <span>کامپایلر <bdi>Roslyn</bdi> کد را بررسی می‌کند (خطاهای نوشتاری و نوع) و آن را به <bdi>IL</bdi> تبدیل می‌کند.</span>
+        </li>
+        <li>
+          <strong>تولید <bdi>Assembly</bdi></strong>
+          <span>خروجی در پوشه‌ی <code>bin</code> به شکل فایل <code>.dll</code> (و برای برنامه‌ی اجرایی یک فایل <bdi>apphost</bdi>) ذخیره می‌شود.</span>
+        </li>
+        <li>
+          <strong>اجرا</strong>
+          <span>برنامه <bdi>CLR</bdi> را بالا می‌آورد، <bdi>Assembly</bdi> را بار می‌کند و <bdi>JIT</bdi> متدها را هنگام نیاز به کد ماشین ترجمه می‌کند.</span>
+        </li>
+        <li>
+          <strong>مدیریت حافظه</strong>
+          <span>در طول اجرا <bdi>GC</bdi> حافظه‌ی استفاده‌نشده را آزاد می‌کند.</span>
+        </li>
+      </ol>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          به یاد بسپارید: <bdi>C#</bdi> = زبان، <bdi>BCL</bdi> = کلاس‌های آماده، <bdi>CLR</bdi> = موتور اجرا، <bdi>.NET</bdi> = کل پلتفرم. هر وقت در جزوه چیزی را «کار <bdi>CLR</bdi>» گفتیم، منظور مدیریت زمان اجراست و هر وقت «کلاس <bdi>BCL</bdi>» گفتیم، یعنی چیزی از کتابخانه‌ی آماده.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s5">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2 class="section-title">راه‌اندازی و نصب <bdi>Visual Studio</bdi> / <bdi>VS Code</bdi> / <bdi>Rider</bdi></h2>
+      </div>
+
+      <p>
+        برای نوشتن <bdi>C#</bdi> فقط یک ویرایشگر متن ساده هم کافی است، اما در عمل از یک محیط توسعه یا ویرایشگر پیشرفته استفاده می‌کنیم که تکمیل خودکار کد، نمایش خطا، دیباگر و مدیریت پروژه را فراهم می‌کند. سه گزینه‌ی اصلی داریم.
+      </p>
+
+      <h3>۱. <bdi>Visual Studio</bdi></h3>
+
+      <p>
+        <bdi>Visual Studio</bdi> قدرتمندترین و کامل‌ترین <bdi>IDE</bdi> برای دات‌نت و محصول رسمی مایکروسافت است. نسخه‌ی <bdi>Community</bdi> برای افراد، دانشجویان و پروژه‌های متن‌باز رایگان است. نسخه‌ی فعلی <bdi>Visual Studio 2026</bdi> است و نسخه‌ی <bdi>2022</bdi> هم هنوز پشتیبانی می‌شود. فقط روی ویندوز اجرا می‌شود (نسخه‌ی مک آن در سال ۲۰۲۴ بازنشسته شد).
+      </p>
+
+      <p>
+        هنگام نصب باید «<bdi>Workload</bdi>» انتخاب کنید. برای این جزوه این مورد کافی است:
+      </p>
+
+      <ul>
+        <li><strong><bdi>.NET desktop development</bdi></strong> (برای پروژه‌های <bdi>Console</bdi>، <bdi>WPF</bdi> و <bdi>WinForms</bdi>)</li>
+        <li><strong><bdi>ASP.NET and web development</bdi></strong> (فقط اگر بعداً می‌خواهید وب بنویسید؛ برای این جزوه اجباری نیست)</li>
+      </ul>
+
+      <h3>۲. <bdi>Visual Studio Code</bdi></h3>
+
+      <p>
+        <bdi>VS Code</bdi> یک ویرایشگر سبک، رایگان و چندسکویی است. خودش به‌تنهایی <bdi>C#</bdi> را نمی‌شناسد و باید افزونه‌ها نصب شوند. افزونه‌ی اصلی <strong><bdi>C# Dev Kit</bdi></strong> است که افزونه‌ی <bdi>C#</bdi> و <bdi>IntelliCode</bdi> را هم همراه می‌آورد. همچنین حتماً <bdi>.NET SDK</bdi> باید جداگانه نصب شده باشد.
+      </p>
+
+      <ol>
+        <li>برنامه‌ی <bdi>VS Code</bdi> را نصب کنید.</li>
+        <li>از بخش <bdi>Extensions</bdi> عبارت <bdi>C# Dev Kit</bdi> را جست‌وجو و نصب کنید.</li>
+        <li><bdi>.NET SDK</bdi> را نصب کنید (مرحله‌ی بعد).</li>
+        <li>پوشه‌ی پروژه را با <bdi>File → Open Folder</bdi> باز کنید.</li>
+      </ol>
+
+      <h3>۳. <bdi>JetBrains Rider</bdi></h3>
+
+      <p>
+        <bdi>Rider</bdi> یک <bdi>IDE</bdi> چندسکویی از شرکت <bdi>JetBrains</bdi> است که ابزارهای ریفکتورینگ و تحلیل کد بسیار قوی دارد. برای استفاده‌ی غیرتجاری رایگان است و برای استفاده‌ی تجاری لایسنس می‌خواهد.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>معیار</th><th><bdi>Visual Studio</bdi></th><th><bdi>VS Code</bdi></th><th><bdi>Rider</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>نوع</td><td><bdi>IDE</bdi> کامل</td><td>ویرایشگر قابل توسعه</td><td><bdi>IDE</bdi> کامل</td></tr>
+            <tr><td>سیستم‌عامل</td><td>ویندوز</td><td>ویندوز، لینوکس، <bdi>macOS</bdi></td><td>ویندوز، لینوکس، <bdi>macOS</bdi></td></tr>
+            <tr><td>قیمت</td><td><bdi>Community</bdi> رایگان</td><td>رایگان</td><td>رایگان برای غیرتجاری</td></tr>
+            <tr><td>سرعت و حجم</td><td>سنگین‌تر</td><td>سبک</td><td>متوسط</td></tr>
+            <tr><td>دیباگر</td><td>عالی</td><td>خوب</td><td>عالی</td></tr>
+            <tr><td>ابزار ریفکتورینگ</td><td>خوب</td><td>پایه‌ای</td><td>عالی</td></tr>
+            <tr><td>مناسب برای</td><td>پروژه‌های بزرگ ویندوزی</td><td>یادگیری و کار روی همه سیستم‌ها</td><td>کار حرفه‌ای در همه سیستم‌ها</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout key">
+        <span class="callout-label">کدام را انتخاب کنم؟</span>
+        <p>
+          اگر ویندوز دارید و تازه شروع می‌کنید، <bdi>Visual Studio Community</bdi> ساده‌ترین راه است. اگر لینوکس یا مک دارید یا سیستم ضعیفی دارید، <bdi>VS Code</bdi> گزینه‌ی خوبی است. همه‌ی مثال‌های این جزوه با هر سه کار می‌کنند، چون از <bdi>CLI</bdi> استفاده می‌کنیم که در همه یکسان است.
+        </p>
+      </div>
+
+      <h3>نصب <bdi>.NET SDK</bdi> با خط فرمان</h3>
+
+      <p>
+        اگر <bdi>Visual Studio</bdi> نصب کنید، <bdi>SDK</bdi> همراه آن نصب می‌شود. برای <bdi>VS Code</bdi> و <bdi>Rider</bdi> باید <bdi>SDK</bdi> را جداگانه نصب کنید (از سایت رسمی <bdi>dotnet.microsoft.com</bdi> یا مدیر بسته‌ی سیستم):
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell — ویندوز</span>
+        </div>
+        <pre><span class="cmt"># با winget</span>
+<span class="kw">winget</span> install Microsoft.DotNet.SDK.10</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell — لینوکس (اوبونتو)</span>
+        </div>
+        <pre><span class="kw">sudo</span> apt update
+<span class="kw">sudo</span> apt install -y dotnet-sdk-10.0</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell — macOS</span>
+        </div>
+        <pre><span class="cmt"># با Homebrew</span>
+<span class="kw">brew</span> install --cask dotnet-sdk</pre>
+      </div>
+
+      <p>
+        پس از نصب، یک ترمینال جدید باز کنید و بررسی کنید که نصب درست انجام شده است:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> --version
+<span class="kw">dotnet</span> --info</pre>
+      </div>
+
+      <p>
+        اگر شماره‌ی نسخه نمایش داده شد، آماده‌اید. اگر پیام «<code>dotnet is not recognized</code>» دیدید، ترمینال را ببندید و دوباره باز کنید تا متغیر <code>PATH</code> به‌روز شود؛ اگر باز هم مشکل داشت، نصب را تکرار کنید.
+      </p>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          برای برنامه‌نویسی با <bdi>C#</bdi> لازم نیست نسخه‌ی خیلی جدید <bdi>IDE</bdi> را داشته باشید، اما <bdi>SDK</bdi> باید از نسخه‌ای باشد که می‌خواهید پروژه‌هایتان را برایش بسازید. هر <bdi>SDK</bdi> می‌تواند پروژه‌های نسخه‌های قدیمی‌تر را هم بسازد، ولی برعکس نه.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s6">
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <h2 class="section-title">آشنایی با <bdi>SDK</bdi> و <bdi>Runtime</bdi> در <bdi>.NET</bdi></h2>
+      </div>
+
+      <p>
+        دو واژه‌ی <bdi>SDK</bdi> و <bdi>Runtime</bdi> در دنیای دات‌نت بسیار پرتکرار است و تفاوتشان مهم است:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th><bdi>Runtime</bdi></th><th><bdi>SDK</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>مخفف</td><td><bdi>Runtime</bdi> (محیط اجرا)</td><td><bdi>Software Development Kit</bdi></td></tr>
+            <tr><td>برای چه کسی؟</td><td>کسی که فقط می‌خواهد برنامه را اجرا کند</td><td>برنامه‌نویسی که می‌خواهد برنامه بسازد</td></tr>
+            <tr><td>شامل</td><td><bdi>CLR</bdi>، کتابخانه‌های پایه، <bdi>dotnet host</bdi></td><td>همه‌ی محتویات <bdi>Runtime</bdi> + کامپایلر، <bdi>CLI</bdi>، <bdi>MSBuild</bdi>، <bdi>NuGet</bdi>، قالب‌ها</td></tr>
+            <tr><td>حجم</td><td>کم‌تر</td><td>بیشتر</td></tr>
+            <tr><td>روی سرور تولید</td><td>کافی است</td><td>لازم نیست</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        به زبان ساده: <bdi>Runtime</bdi> «موتور» است و <bdi>SDK</bdi> «کارگاه کامل ساخت ماشین». برای ساخت برنامه کارگاه لازم است، اما برای رانندگی فقط موتور و ماشین کافی است. هر <bdi>SDK</bdi> یک <bdi>Runtime</bdi> هم با خودش دارد.
+      </p>
+
+      <h3>انواع <bdi>Runtime</bdi></h3>
+
+      <ul>
+        <li><strong><bdi>Microsoft.NETCore.App</bdi>:</strong> <bdi>.NET Runtime</bdi> پایه برای برنامه‌های کنسول و کتابخانه‌ها.</li>
+        <li><strong><bdi>Microsoft.AspNetCore.App</bdi>:</strong> شامل <bdi>.NET Runtime</bdi> و کتابخانه‌های وب؛ برای سایت‌ها و <bdi>API</bdi>ها.</li>
+        <li><strong><bdi>Microsoft.WindowsDesktop.App</bdi>:</strong> برای برنامه‌های <bdi>WPF</bdi> و <bdi>WinForms</bdi> (فقط ویندوز).</li>
+      </ul>
+
+      <h3>دستورهای بررسی نسخه‌ها</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> --version          <span class="cmt"># نسخه SDK فعال در این پوشه</span>
+<span class="kw">dotnet</span> --list-sdks        <span class="cmt"># همه SDKهای نصب شده</span>
+<span class="kw">dotnet</span> --list-runtimes    <span class="cmt"># همه Runtimeهای نصب شده</span>
+<span class="kw">dotnet</span> --info             <span class="cmt"># اطلاعات کامل شامل OS، SDK و Runtime</span></pre>
+      </div>
+
+      <p>
+        خروجی <code>--list-sdks</code> چیزی شبیه این است:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Output</span>
+        </div>
+        <pre>10.0.100 [C:\Program Files\dotnet\sdk]
+11.0.100 [C:\Program Files\dotnet\sdk]</pre>
+      </div>
+
+      <p>
+        می‌توانید چند <bdi>SDK</bdi> و چند <bdi>Runtime</bdi> را کنار هم نصب داشته باشید (<bdi>Side-by-side</bdi>). پیش‌فرض این است که <strong>جدیدترین <bdi>SDK</bdi></strong> استفاده شود.
+      </p>
+
+      <h3>قفل کردن نسخه‌ی <bdi>SDK</bdi> با <bdi>global.json</bdi></h3>
+
+      <p>
+        اگر چند <bdi>SDK</bdi> نصب دارید و می‌خواهید یک پروژه حتماً با یک نسخه‌ی مشخص ساخته شود (مثلاً برای هم‌خوانی تیم)، در ریشه‌ی پروژه فایل <code>global.json</code> بسازید:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> new globaljson --sdk-version 10.0.100 --roll-forward latestFeature</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">JSON — global.json</span>
+        </div>
+        <pre>{
+  &quot;sdk&quot;: {
+    &quot;version&quot;: &quot;10.0.100&quot;,
+    &quot;rollForward&quot;: &quot;latestFeature&quot;
+  }
+}</pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th><bdi>rollForward</bdi></th><th>معنی</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>disable</bdi></td><td>فقط همین نسخه‌ی دقیق؛ اگر نبود، خطا</td></tr>
+            <tr><td><bdi>latestPatch</bdi></td><td>جدیدترین وصله‌ی همان نسخه‌ی اصلی و فرعی</td></tr>
+            <tr><td><bdi>latestFeature</bdi></td><td>جدیدترین باند ویژگی از همان نسخه‌ی اصلی و فرعی</td></tr>
+            <tr><td><bdi>latestMajor</bdi></td><td>جدیدترین <bdi>SDK</bdi> نصب‌شده، حتی اگر نسخه‌ی اصلی بالاتر باشد</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>سیاست پشتیبانی</h3>
+
+      <p>
+        هر نسخه‌ی دات‌نت سه یا دو سال پشتیبانی دارد و در این مدت به‌روزرسانی امنیتی می‌گیرد. پس از پایان پشتیبانی، آسیب‌پذیری‌های جدید دیگر وصله نمی‌شوند و استفاده از آن نسخه در محیط واقعی خطرناک است.
+      </p>
+
+      <div class="callout warn">
+        <span class="callout-label">توصیه</span>
+        <p>
+          نسخه‌هایی که پشتیبانی‌شان تمام شده (مثل <bdi>.NET 8</bdi> و <bdi>.NET 9</bdi> که از نوامبر ۲۰۲۶ از پشتیبانی خارج شده‌اند) را در پروژه‌ی جدید انتخاب نکنید. برای پروژه‌های موجود هم برنامه‌ی ارتقا به <bdi>.NET 10</bdi> یا <bdi>.NET 11</bdi> داشته باشید.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s7">
+      <div class="section-head">
+        <span class="section-num">07</span>
+        <h2 class="section-title">آشنایی با دستورهای <bdi>CLI</bdi> دات‌نت (<bdi>dotnet CLI</bdi>)</h2>
+      </div>
+
+      <p>
+        <bdi>dotnet CLI</bdi> (<bdi>Command Line Interface</bdi>) ابزار اصلی کار با دات‌نت از خط فرمان است. همه‌ی کارهایی که <bdi>Visual Studio</bdi> با دکمه انجام می‌دهد (ساخت پروژه، اجرا، تست، انتشار) در پشت صحنه با همین دستورها انجام می‌شود. تسلط بر <bdi>CLI</bdi> یعنی اینکه روی هر سیستم و هر ویرایشگری بتوانید کار کنید و فرآیندهای خودکار (<bdi>CI/CD</bdi>) را بنویسید.
+      </p>
+
+      <p>
+        شکل کلی دستورها این است:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> [دستور] [آرگومان‌ها] [گزینه‌ها]
+
+<span class="kw">dotnet</span> --help           <span class="cmt"># فهرست دستورهای اصلی</span>
+<span class="kw">dotnet</span> build --help     <span class="cmt"># راهنمای یک دستور مشخص</span></pre>
+      </div>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          برای باز کردن ترمینال در <bdi>VS Code</bdi> از <code>Ctrl+`</code> و در <bdi>Visual Studio</bdi> از منوی <bdi>View → Terminal</bdi> استفاده کنید. دستورها را باید در پوشه‌ای اجرا کنید که فایل <code>.csproj</code> یا <code>.sln</code> در آن قرار دارد.
+        </p>
+      </div>
+
+      <h3><bdi>dotnet new</bdi> — ساخت پروژه و فایل از روی قالب</h3>
+
+      <p>
+        این دستور از قالب‌های (<bdi>Templates</bdi>) آماده پروژه یا فایل می‌سازد.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> new list                     <span class="cmt"># فهرست قالب‌های موجود</span>
+<span class="kw">dotnet</span> new console -n HelloApp      <span class="cmt"># پروژه کنسول با نام HelloApp</span>
+<span class="kw">dotnet</span> new console -n HelloApp -o src/HelloApp   <span class="cmt"># در پوشه مشخص</span>
+<span class="kw">dotnet</span> new console -f net10.0       <span class="cmt"># تعیین نسخه فریم‌ورک</span>
+<span class="kw">dotnet</span> new classlib -n MyLib        <span class="cmt"># کتابخانه کلاس</span>
+<span class="kw">dotnet</span> new sln -n MySolution        <span class="cmt"># فایل Solution</span>
+<span class="kw">dotnet</span> new xunit -n MyLib.Tests     <span class="cmt"># پروژه تست با xUnit</span>
+<span class="kw">dotnet</span> new gitignore                <span class="cmt"># فایل .gitignore مناسب دات‌نت</span>
+<span class="kw">dotnet</span> new editorconfig             <span class="cmt"># فایل .editorconfig</span>
+<span class="kw">dotnet</span> new globaljson               <span class="cmt"># فایل global.json</span></pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>گزینه</th><th>کاربرد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>-<bdi>n</bdi> / --<bdi>name</bdi></td><td>نام پروژه (و نام پوشه، اگر <code>-o</code> نداده باشید)</td></tr>
+            <tr><td>-<bdi>o</bdi> / --<bdi>output</bdi></td><td>مسیر پوشه‌ی خروجی</td></tr>
+            <tr><td>-<bdi>f</bdi> / --<bdi>framework</bdi></td><td>نسخه‌ی هدف مثل <code>net10.0</code></td></tr>
+            <tr><td>--<bdi>use-program-main</bdi></td><td>به‌جای <bdi>Top-level Statements</bdi> متد <code>Main</code> کلاسیک بساز</td></tr>
+            <tr><td>--<bdi>aot</bdi></td><td>پروژه را برای <bdi>Native AOT</bdi> تنظیم کن (در قالب‌هایی که پشتیبانی می‌کنند)</td></tr>
+            <tr><td>--<bdi>force</bdi></td><td>فایل‌های موجود را بازنویسی کن</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><bdi>dotnet build</bdi> — کامپایل پروژه</h3>
+
+      <p>
+        کد را کامپایل می‌کند و خروجی (<bdi>.dll</bdi> و فایل‌های لازم) را در پوشه‌ی <code>bin</code> می‌سازد. اگر بسته‌ها بازیابی نشده باشند، خودش <code>restore</code> را اجرا می‌کند.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> build                         <span class="cmt"># ساخت با پیکربندی Debug</span>
+<span class="kw">dotnet</span> build -c Release              <span class="cmt"># پیکربندی Release</span>
+<span class="kw">dotnet</span> build --no-restore            <span class="cmt"># بدون بازیابی بسته‌ها</span>
+<span class="kw">dotnet</span> build -o ./out                <span class="cmt"># مسیر خروجی دلخواه</span>
+<span class="kw">dotnet</span> build --no-incremental        <span class="cmt"># ساخت کامل از نو</span>
+<span class="kw">dotnet</span> build -v detailed             <span class="cmt"># جزئیات بیشتر در خروجی</span></pre>
+      </div>
+
+      <p>
+        اگر کد خطای نوشتاری یا نوعی داشته باشد، <code>build</code> فهرست خطاها را با شماره‌ی خط نشان می‌دهد و ساخت ناموفق می‌شود. هشدارها (<bdi>Warnings</bdi>) مانع ساخت نیستند، اما بهتر است آنها را جدی بگیرید.
+      </p>
+
+      <h3><bdi>dotnet run</bdi> — ساخت و اجرا</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> run                              <span class="cmt"># بساز و اجرا کن</span>
+<span class="kw">dotnet</span> run --project src/HelloApp       <span class="cmt"># پروژه مشخص</span>
+<span class="kw">dotnet</span> run -c Release                   <span class="cmt"># با پیکربندی Release</span>
+<span class="kw">dotnet</span> run --no-build                   <span class="cmt"># فقط اجرا (اگر قبلاً ساخته شده)</span>
+<span class="kw">dotnet</span> run -- Ali 25                    <span class="cmt"># ارسال آرگومان به برنامه (بعد از --)</span>
+<span class="kw">dotnet</span> run app.cs                       <span class="cmt"># اجرای فایل منفرد (File-based app)</span></pre>
+      </div>
+
+      <p>
+        علامت <code>--</code> جدا می‌کند که چه چیزی برای خودِ <code>dotnet</code> است و چه چیزی آرگومان برنامه‌ی شماست. در آخرین خط، اجرای مستقیم یک فایل <code>.cs</code> بدون پروژه را می‌بینید که از <bdi>.NET 10</bdi> به بعد پشتیبانی می‌شود.
+      </p>
+
+      <h3><bdi>dotnet test</bdi> — اجرای تست‌ها</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> test                                   <span class="cmt"># اجرای همه تست‌ها</span>
+<span class="kw">dotnet</span> test --filter <span class="str">"Name~Calculate"</span>         <span class="cmt"># فقط تست‌هایی که نامشان شامل Calculate است</span>
+<span class="kw">dotnet</span> test --no-build                        <span class="cmt"># بدون ساخت مجدد</span>
+<span class="kw">dotnet</span> test -l <span class="str">"console;verbosity=detailed"</span>   <span class="cmt"># خروجی مفصل</span>
+<span class="kw">dotnet</span> test --collect:<span class="str">"XPlat Code Coverage"</span>   <span class="cmt"># گزارش پوشش کد</span></pre>
+      </div>
+
+      <p>
+        این دستور پروژه‌های تست (که یک چارچوب مثل <bdi>xUnit</bdi> یا <bdi>NUnit</bdi> دارند) را پیدا و اجرا می‌کند و نتیجه‌ی قبولی یا شکست را گزارش می‌دهد. (در بخش ۱۲ به‌طور کامل می‌خوانیم.)
+      </p>
+
+      <h3><bdi>dotnet publish</bdi> — آماده‌سازی برای انتشار</h3>
+
+      <p>
+        خروجی نهایی را برای استقرار روی سرور یا ارسال به کاربر آماده می‌کند. تفاوتش با <code>build</code> این است که همه‌ی فایل‌های لازم را در یک پوشه جمع می‌کند و می‌تواند بهینه‌سازی‌های انتشار را هم اعمال کند.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> publish -c Release -o ./publish
+<span class="kw">dotnet</span> publish -c Release -r win-x64 --self-contained
+<span class="kw">dotnet</span> publish -c Release -r linux-x64 -p:PublishSingleFile=true
+<span class="kw">dotnet</span> publish -c Release -r win-x64 -p:PublishTrimmed=true
+<span class="kw">dotnet</span> publish -c Release -r linux-x64 -p:PublishAot=true</pre>
+      </div>
+
+      <p>
+        گزینه‌های <code>-r</code> (شناسه‌ی سیستم‌عامل)، <code>--self-contained</code>، <bdi>Single-file</bdi>، <bdi>Trimming</bdi> و <bdi>AOT</bdi> را در مباحث ۲۳ و ۲۴ همین بخش به تفصیل بررسی می‌کنیم.
+      </p>
+
+      <h3><bdi>dotnet clean</bdi> — پاک کردن خروجی‌ها</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> clean
+<span class="kw">dotnet</span> clean -c Release</pre>
+      </div>
+
+      <p>
+        فایل‌های خروجی ساخت را از پوشه‌ی <code>bin</code> و <code>obj</code> پاک می‌کند. معمولاً وقتی رفتار عجیب و غیرمنتظره‌ای می‌بینید (مثلاً تغییر کد اعمال نمی‌شود)، <code>clean</code> و سپس <code>build</code> اولین راه‌حل است. اگر باز هم مشکل بود، می‌توانید پوشه‌های <code>bin</code> و <code>obj</code> را دستی حذف کنید؛ این پوشه‌ها با ساخت دوباره بازسازی می‌شوند.
+      </p>
+
+      <h3><bdi>dotnet restore</bdi> — بازیابی وابستگی‌ها</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> restore
+<span class="kw">dotnet</span> restore --force            <span class="cmt"># بازیابی اجباری حتی اگر تغییری نباشد</span>
+<span class="kw">dotnet</span> restore --source https://api.nuget.org/v3/index.json</pre>
+      </div>
+
+      <p>
+        بسته‌های <bdi>NuGet</bdi> ذکرشده در <code>.csproj</code> را دانلود می‌کند و فایل <code>obj/project.assets.json</code> را می‌سازد. نیازی نیست دستی صدایش کنید چون <code>build</code>، <code>run</code>، <code>test</code> و <code>publish</code> خودکار آن را اجرا می‌کنند، مگر اینکه <code>--no-restore</code> بدهید. در سرورهای <bdi>CI</bdi> گاهی جدا اجرا می‌شود تا کش بهتر کار کند.
+      </p>
+
+      <h3><bdi>dotnet format</bdi> — قالب‌بندی و رعایت استایل کد</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> format                         <span class="cmt"># اصلاح خودکار قالب‌بندی طبق .editorconfig</span>
+<span class="kw">dotnet</span> format --verify-no-changes     <span class="cmt"># فقط بررسی کن؛ اگر تغییری لازم باشد، خطا بده (برای CI)</span>
+<span class="kw">dotnet</span> format whitespace              <span class="cmt"># فقط فاصله‌ها و تورفتگی</span>
+<span class="kw">dotnet</span> format style                   <span class="cmt"># قوانین استایل</span>
+<span class="kw">dotnet</span> format analyzers               <span class="cmt"># هشدارهای Analyzer</span></pre>
+      </div>
+
+      <p>
+        قوانین از فایل <code>.editorconfig</code> خوانده می‌شود. در تیم‌ها معمولاً <code>--verify-no-changes</code> را در <bdi>CI</bdi> می‌گذارند تا کد نامرتب پذیرفته نشود.
+      </p>
+
+      <h3><bdi>dotnet watch</bdi> — اجرای خودکار با تغییر فایل</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> watch run               <span class="cmt"># با هر تغییر فایل، برنامه دوباره اجرا یا اصلاح می‌شود</span>
+<span class="kw">dotnet</span> watch test              <span class="cmt"># با هر تغییر، تست‌ها دوباره اجرا می‌شوند</span>
+<span class="kw">dotnet</span> watch --no-hot-reload   <span class="cmt"># فقط راه‌اندازی مجدد بدون Hot Reload</span></pre>
+      </div>
+
+      <p>
+        در حالت پیش‌فرض، <bdi>Hot Reload</bdi> تلاش می‌کند تغییر را بدون ری‌استارت کامل برنامه اعمال کند و اگر نشد، برنامه را از نو اجرا می‌کند. این دستور هنگام یادگیری بسیار مفید است، چون هر بار فایل را ذخیره می‌کنید، نتیجه را فوراً می‌بینید.
+      </p>
+
+      <h3>دستورهای مفید دیگر</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>دستور</th><th>کاربرد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>dotnet add package Serilog</bdi></td><td>افزودن بسته‌ی <bdi>NuGet</bdi> به پروژه</td></tr>
+            <tr><td><bdi>dotnet remove package Serilog</bdi></td><td>حذف بسته</td></tr>
+            <tr><td><bdi>dotnet list package</bdi></td><td>نمایش بسته‌های پروژه (با <code>--outdated</code> قدیمی‌ها)</td></tr>
+            <tr><td><bdi>dotnet add reference</bdi> ../<bdi>MyLib</bdi></td><td>افزودن ارجاع به پروژه‌ی دیگر</td></tr>
+            <tr><td><bdi>dotnet sln add src/App/App.csproj</bdi></td><td>افزودن پروژه به <bdi>Solution</bdi></td></tr>
+            <tr><td><bdi>dotnet tool install</bdi> -<bdi>g dotnet-ef</bdi></td><td>نصب ابزار سراسری</td></tr>
+            <tr><td><bdi>dotnet pack</bdi></td><td>ساخت بسته‌ی <bdi>NuGet</bdi> از کتابخانه</td></tr>
+            <tr><td><bdi>dotnet nuget locals all</bdi> --<bdi>clear</bdi></td><td>پاک کردن کش <bdi>NuGet</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          چرخه‌ی معمول کار این است: <code>new</code> برای ساخت، <code>run</code> یا <code>watch</code> برای اجرای روزانه، <code>test</code> برای صحت، <code>format</code> برای نظم و در نهایت <code>publish</code> برای تحویل. <code>restore</code> و <code>build</code> معمولاً خودکار انجام می‌شوند و <code>clean</code> فقط وقتی مشکل پیدا کردید.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s8">
+      <div class="section-head">
+        <span class="section-num">08</span>
+        <h2 class="section-title">ساخت اولین پروژه‌ی <bdi>Console Application</bdi></h2>
+      </div>
+
+      <p>
+        وقت آن رسیده که اولین برنامه‌ی خود را بسازیم. «برنامه‌ی کنسول» (<bdi>Console Application</bdi>) برنامه‌ای است که در پنجره‌ی ترمینال اجرا می‌شود و ورودی و خروجی آن متن است. بهترین شروع برای یادگیری زبان است، چون هیچ حاشیه‌ای ندارد.
+      </p>
+
+      <h3>روش اول: با خط فرمان</h3>
+
+      <ol class="flow">
+        <li>
+          <strong>یک پوشه بسازید</strong>
+          <span>ترمینال را باز کنید و به محل دلخواه بروید.</span>
+        </li>
+        <li>
+          <strong>پروژه را بسازید</strong>
+          <span>دستور <code>dotnet new console -n HelloApp</code> را اجرا کنید.</span>
+        </li>
+        <li>
+          <strong>وارد پوشه شوید</strong>
+          <span>با <code>cd HelloApp</code>.</span>
+        </li>
+        <li>
+          <strong>اجرا کنید</strong>
+          <span>دستور <code>dotnet run</code> را بزنید.</span>
+        </li>
+      </ol>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">mkdir</span> MyFirstProjects
+<span class="kw">cd</span> MyFirstProjects
+<span class="kw">dotnet</span> new console -n HelloApp
+<span class="kw">cd</span> HelloApp
+<span class="kw">dotnet</span> run</pre>
+      </div>
+
+      <p>
+        خروجی:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Output</span>
+        </div>
+        <pre>Hello, World!</pre>
+      </div>
+
+      <h3>روش دوم: با <bdi>Visual Studio</bdi></h3>
+
+      <ol>
+        <li>برنامه را باز کنید و گزینه‌ی <bdi>Create a new project</bdi> را بزنید.</li>
+        <li>در جست‌وجو عبارت <bdi>Console App</bdi> را بنویسید و قالب <bdi>C#</bdi> را انتخاب کنید (دقت کنید قالب <bdi>.NET Framework</bdi> را انتخاب نکنید).</li>
+        <li>نام پروژه (مثلاً <code>HelloApp</code>) و محل ذخیره را مشخص کنید.</li>
+        <li>نسخه‌ی فریم‌ورک را روی <bdi>.NET 10</bdi> یا <bdi>.NET 11</bdi> بگذارید و <bdi>Create</bdi> را بزنید.</li>
+        <li>با کلید <code>Ctrl+F5</code> برنامه را بدون دیباگر اجرا کنید.</li>
+      </ol>
+
+      <h3>فایل <bdi>Program.cs</bdi></h3>
+
+      <p>
+        در قالب‌های جدید محتوای فایل به این شکل است:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — Program.cs</span>
+        </div>
+        <pre><span class="cmt">// See https://aka.ms/new-console-template for more information</span>
+<span class="cls">Console</span>.WriteLine(<span class="str">&quot;Hello, World!&quot;</span>);</pre>
+      </div>
+
+      <p>
+        این شکل را <strong><bdi>Top-level Statements</bdi></strong> می‌نامند (از <bdi>C# 9</bdi>). یعنی لازم نیست کلاس و متد <code>Main</code> را خودتان بنویسید؛ کامپایلر آنها را پشت صحنه می‌سازد. قبل از این قابلیت، همین برنامه این‌طور نوشته می‌شد:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — شکل کلاسیک</span>
+        </div>
+        <pre><span class="kw">namespace</span> HelloApp;
+
+<span class="kw">internal</span> <span class="kw">class</span> <span class="cls">Program</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main(<span class="kw">string</span>[] <span class="kw">args</span>)
+    {
+        <span class="cls">Console</span>.WriteLine(<span class="str">&quot;Hello, World!&quot;</span>);
+    }
+}</pre>
+      </div>
+
+      <p>
+        هر دو شکل دقیقاً یک کار می‌کنند. شکل کلاسیک را می‌توانید با <code>dotnet new console --use-program-main</code> بسازید. در برنامه‌های بزرگ، <code>Main</code> ساختار شفاف‌تری دارد؛ در برنامه‌های کوچک و نمونه، <bdi>Top-level Statements</bdi> کوتاه‌تر است.
+      </p>
+
+      <h3>تحلیل هر قسمت</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>بخش</th><th>توضیح</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Console</code></td><td>کلاسی از <bdi>BCL</bdi> در فضای نام <code>System</code> برای کار با ترمینال</td></tr>
+            <tr><td><code>WriteLine</code></td><td>متدی که متن را چاپ می‌کند و به خط بعد می‌رود (<code>Write</code> بدون رفتن به خط بعد)</td></tr>
+            <tr><td><code>"Hello, World!"</code></td><td>یک رشته (<bdi>string</bdi>)؛ هر متن بین دو علامت نقل‌قول</td></tr>
+            <tr><td><code>;</code></td><td>پایان‌دهنده‌ی دستور؛ هر دستور <bdi>C#</bdi> باید با آن تمام شود</td></tr>
+            <tr><td><code>Main</code></td><td>نقطه‌ی شروع برنامه (در شکل کلاسیک)</td></tr>
+            <tr><td><code>args</code></td><td>آرایه‌ی آرگومان‌های خط فرمان (در شکل <bdi>Top-level</bdi> هم به‌صورت ضمنی در دسترس است)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        چرا بدون نوشتن <code>using System;</code> کار کرد؟ چون در پروژه‌های جدید <code>ImplicitUsings</code> فعال است و فضای نام‌های پرکاربرد خودکار اضافه می‌شوند. (مبحث ۲۱ و ۲۲)
+      </p>
+
+      <h3>برنامه‌ای کمی کاربردی‌تر</h3>
+
+      <p>
+        بیایید از کاربر نامش را بپرسیم و جوابش را چاپ کنیم:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — Program.cs</span>
+        </div>
+        <pre><span class="cls">Console</span>.OutputEncoding = System.Text.Encoding.UTF8;
+
+<span class="cls">Console</span>.Write(<span class="str">&quot;نام خود را وارد کنید: &quot;</span>);
+<span class="kw">string</span>? name = <span class="cls">Console</span>.ReadLine();
+
+<span class="cls">Console</span>.WriteLine(<span class="str">$&quot;سلام {name}! به دنیای C# خوش آمدی.&quot;</span>);</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Output</span>
+        </div>
+        <pre>نام خود را وارد کنید: علی
+سلام علی! به دنیای C# خوش آمدی.</pre>
+      </div>
+
+      <ul>
+        <li><code>Console.Write</code> بدون رفتن به خط بعد می‌نویسد.</li>
+        <li><code>Console.ReadLine()</code> یک خط متن از کاربر می‌خواند. نتیجه ممکن است <code>null</code> باشد، برای همین نوع <code>string?</code> نوشتیم.</li>
+        <li><code>$"..."</code> رشته‌ی درون‌یابی‌شده (<bdi>String Interpolation</bdi>) است؛ هر عبارت داخل <code>{}</code> جایگزین می‌شود.</li>
+        <li><code>Console.OutputEncoding = UTF8</code> باعث می‌شود حروف فارسی در ترمینال درست نمایش داده شوند.</li>
+      </ul>
+
+      <div class="callout warn">
+        <span class="callout-label">توجه به فارسی در ترمینال</span>
+        <p>
+          ترمینال ویندوز ممکن است حروف فارسی را از چپ به راست و جدا از هم نشان دهد. این مشکل از ترمینال است و نه از برنامه‌ی شما؛ با <bdi>Windows Terminal</bdi> و فونت مناسب بهتر نمایش داده می‌شود. برای تمرین، می‌توانید متن‌ها را انگلیسی بنویسید.
+        </p>
+      </div>
+
+      <h3>اجرای فایل منفرد (از <bdi>.NET 10</bdi>)</h3>
+
+      <p>
+        از <bdi>.NET 10</bdi> می‌توانید بدون ساخت پروژه، مستقیماً یک فایل <code>.cs</code> را اجرا کنید. این قابلیت را «برنامه‌ی مبتنی بر فایل» (<bdi>File-based App</bdi>) می‌نامند و برای اسکریپت‌های کوچک و آزمایش خیلی مفید است:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">echo</span> &#x27;Console.WriteLine(<span class="str">"سلام از یک فایل!"</span>);&#x27; &gt; hello.cs
+<span class="kw">dotnet</span> run hello.cs</pre>
+      </div>
+
+      <h3>خطاهای رایج مبتدیان</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>خطا</th><th>علت</th><th>راه‌حل</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>dotnet</code> <bdi>is not recognized</bdi></td><td><bdi>SDK</bdi> نصب نیست یا <code>PATH</code> به‌روز نشده</td><td>ترمینال را ببندید و باز کنید یا <bdi>SDK</bdi> را دوباره نصب کنید</td></tr>
+            <tr><td><bdi>Couldn</bdi>'<bdi>t find a project to run</bdi></td><td>در پوشه‌ی اشتباه هستید</td><td>به پوشه‌ی دارای <code>.csproj</code> بروید یا <code>--project</code> بدهید</td></tr>
+            <tr><td><bdi>CS1002</bdi>: ; <bdi>expected</bdi></td><td>فراموش کردن <code>;</code></td><td>انتهای دستور <code>;</code> بگذارید</td></tr>
+            <tr><td><bdi>CS0103: name does not exist</bdi></td><td>نام اشتباه یا تعریف‌نشده</td><td>املای نام و حروف بزرگ و کوچک را بررسی کنید (<bdi>C#</bdi> حساس به بزرگی و کوچکی حروف است)</td></tr>
+            <tr><td><bdi>NETSDK1045</bdi></td><td><bdi>SDK</bdi> نصب‌شده از <bdi>TargetFramework</bdi> پروژه پشتیبانی نمی‌کند</td><td><bdi>SDK</bdi> مناسب را نصب کنید یا نسخه‌ی هدف را پایین بیاورید</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          شما یک برنامه‌ی <bdi>C#</bdi> را ساخته، کامپایل و اجرا کردید. همین چرخه‌ی «نوشتن، ساختن، اجرا» از اینجا به بعد بارها تکرار می‌شود. در مباحث بعد می‌بینیم پشت صحنه‌ی همین چند فایل چه چیزهایی هست.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s9">
+      <div class="section-head">
+        <span class="section-num">09</span>
+        <h2 class="section-title">ساختار <bdi>Project</bdi> و <bdi>Solution</bdi></h2>
+      </div>
+
+      <p>
+        در دنیای دات‌نت دو مفهوم مهم داریم که نباید با هم اشتباه گرفته شوند: <strong><bdi>Project</bdi></strong> و <strong><bdi>Solution</bdi></strong>. تفاوتشان شبیه تفاوت «یک کتاب» و «یک قفسه‌ی کتاب» است.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th><bdi>Project</bdi> (پروژه)</th><th><bdi>Solution</bdi> (راهکار)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>پسوند فایل</td><td><code>.csproj</code></td><td><code>.sln</code> یا <code>.slnx</code></td></tr>
+            <tr><td>نقش</td><td>واحد ساخت؛ یک خروجی (<code>.dll</code> یا <code>.exe</code>) تولید می‌کند</td><td>ظرفی که چند پروژه را کنار هم نگه می‌دارد</td></tr>
+            <tr><td>محتوا</td><td>فایل‌های کد، تنظیمات، بسته‌ها و ارجاع‌ها</td><td>فهرست پروژه‌ها و تنظیمات مشترک ساخت</td></tr>
+            <tr><td>می‌تواند بدون دیگری باشد؟</td><td>بله</td><td>بله، اما معمولاً با یک یا چند پروژه</td></tr>
+            <tr><td>دستور ساخت</td><td><code>dotnet build App.csproj</code></td><td><code>dotnet build App.sln</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        در پروژه‌های کوچک یک پروژه کافی است و <bdi>Solution</bdi> الزامی نیست. اما به‌محض اینکه برنامه بزرگ‌تر شود، معمولاً آن را به چند پروژه تقسیم می‌کنیم. مثلاً یک برنامه‌ی ساده ممکن است این‌طور باشد:
+      </p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ساختار یک Solution"><text x="350" y="26" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="700">یک Solution با چند Project</text><rect x="40" y="46" width="620" height="230" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="2"/><text x="350" y="72" text-anchor="middle" fill="#8b949e" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" direction="ltr">MyApp.sln</text><rect x="70" y="100" width="170" height="70" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/><text x="155.0" y="134.0" text-anchor="middle" fill="#58a6ff" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">MyApp.Console</text><text x="155.0" y="153.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">برنامه‌ی اجرایی</text><rect x="265" y="100" width="170" height="70" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/><text x="350.0" y="134.0" text-anchor="middle" fill="#3fb950" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">MyApp.Core</text><text x="350.0" y="153.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">کتابخانه‌ی منطق برنامه</text><rect x="460" y="100" width="170" height="70" rx="10" fill="#161b22" stroke="#d29922" stroke-width="2"/><text x="545.0" y="134.0" text-anchor="middle" fill="#d29922" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">MyApp.Tests</text><text x="545.0" y="153.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">پروژه‌ی تست</text><line x1="240" y1="135" x2="265" y2="135" stroke="#58a6ff" stroke-width="2"/><line x1="460" y1="135" x2="435" y2="135" stroke="#d29922" stroke-width="2"/><text x="350" y="215" text-anchor="middle" fill="#8b949e" font-family="Vazirmatn, sans-serif" font-size="12">پیکان‌ها نشان می‌دهند «چه کسی به چه کسی ارجاع می‌دهد»</text><text x="350" y="245" text-anchor="middle" fill="#8b949e" font-family="Vazirmatn, sans-serif" font-size="12">Console و Tests هر دو به Core ارجاع دارند</text></svg>
+        <div class="diagram-caption">
+          پروژه‌ی اجرایی و پروژه‌ی تست هر دو به کتابخانه‌ی مشترک ارجاع می‌دهند
+        </div>
+      </div>
+
+      <h3>ساخت <bdi>Solution</bdi> با <bdi>CLI</bdi></h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">mkdir</span> MyApp
+<span class="kw">cd</span> MyApp
+
+<span class="kw">dotnet</span> new sln -n MyApp                          <span class="cmt"># فایل Solution</span>
+<span class="kw">dotnet</span> new classlib -n MyApp.Core -o src/MyApp.Core
+<span class="kw">dotnet</span> new console  -n MyApp.Console -o src/MyApp.Console
+<span class="kw">dotnet</span> new xunit    -n MyApp.Tests -o tests/MyApp.Tests
+
+<span class="kw">dotnet</span> sln add src/MyApp.Core src/MyApp.Console tests/MyApp.Tests
+
+<span class="kw">dotnet</span> add src/MyApp.Console reference src/MyApp.Core
+<span class="kw">dotnet</span> add tests/MyApp.Tests reference src/MyApp.Core
+
+<span class="kw">dotnet</span> build        <span class="cmt"># کل Solution را می‌سازد</span></pre>
+      </div>
+
+      <ul>
+        <li><code>dotnet sln add</code> پروژه را در فهرست <bdi>Solution</bdi> ثبت می‌کند.</li>
+        <li><code>dotnet add ... reference</code> مشخص می‌کند یک پروژه از کد پروژه‌ی دیگر استفاده می‌کند.</li>
+        <li><code>dotnet build</code> در پوشه‌ی <bdi>Solution</bdi>، همه‌ی پروژه‌ها را به ترتیب وابستگی می‌سازد.</li>
+      </ul>
+
+      <h3>فرمت <bdi>sln</bdi> و <bdi>slnx</bdi></h3>
+
+      <p>
+        فرمت قدیمی <bdi>Solution</bdi> یعنی <code>.sln</code> یک فایل متنی خاص است که خواندن و ادغام (<bdi>merge</bdi>) آن در <bdi>Git</bdi> سخت است. فرمت جدید <code>.slnx</code> مبتنی بر <bdi>XML</bdi> است، بسیار کوتاه‌تر و خواناتر است و ابزارهای جدید (از جمله دستور <code>dotnet new sln</code> در <bdi>SDK</bdi> جدید) آن را پشتیبانی می‌کنند. اگر پروژه‌ی قدیمی دارید می‌توانید با <code>dotnet sln migrate</code> آن را تبدیل کنید.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML — MyApp.slnx</span>
+        </div>
+        <pre>&lt;<span class="kw">Solution</span>&gt;
+  &lt;<span class="kw">Folder</span> Name=<span class="str">"/src/"</span>&gt;
+    &lt;<span class="kw">Project</span> Path=<span class="str">"src/MyApp.Core/MyApp.Core.csproj"</span> /&gt;
+    &lt;<span class="kw">Project</span> Path=<span class="str">"src/MyApp.Console/MyApp.Console.csproj"</span> /&gt;
+  &lt;/<span class="kw">Folder</span>&gt;
+  &lt;<span class="kw">Folder</span> Name=<span class="str">"/tests/"</span>&gt;
+    &lt;<span class="kw">Project</span> Path=<span class="str">"tests/MyApp.Tests/MyApp.Tests.csproj"</span> /&gt;
+  &lt;/<span class="kw">Folder</span>&gt;
+&lt;/<span class="kw">Solution</span>&gt;</pre>
+      </div>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          ساختار پوشه‌بندی معروف <code>src/</code> برای کد اصلی و <code>tests/</code> برای تست‌ها، یک قرارداد رایج است و با <bdi>Solution Folder</bdi> هم‌خوانی دارد. در پروژه‌های شخصی کوچک لازم نیست از آن پیروی کنید.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s10">
+      <div class="section-head">
+        <span class="section-num">10</span>
+        <h2 class="section-title">آشنایی با <bdi>Class Library</bdi></h2>
+      </div>
+
+      <p>
+        <bdi>Class Library</bdi> (کتابخانه‌ی کلاس) پروژه‌ای است که <strong>نقطه‌ی شروع ندارد</strong> و برای اجرا شدن ساخته نشده است. خروجی‌اش یک فایل <code>.dll</code> است که پروژه‌های دیگر می‌توانند از کلاس‌ها و متدهایش استفاده کنند. مثل جعبه‌ابزاری که خودش کاری نمی‌کند، اما بقیه از آن ابزار برمی‌دارند.
+      </p>
+
+      <h3>چرا کتابخانه بسازیم؟</h3>
+
+      <ul>
+        <li><strong>استفاده‌ی مجدد:</strong> یک بار می‌نویسید، در چند برنامه استفاده می‌کنید.</li>
+        <li><strong>تفکیک مسئولیت‌ها:</strong> منطق برنامه از رابط کاربری جداست.</li>
+        <li><strong>تست‌پذیری:</strong> منطق در کتابخانه راحت‌تر تست می‌شود.</li>
+        <li><strong>کار تیمی:</strong> اعضای تیم می‌توانند روی بخش‌های جدا کار کنند.</li>
+        <li><strong>انتشار:</strong> می‌توانید کتابخانه را به‌صورت بسته‌ی <bdi>NuGet</bdi> منتشر کنید.</li>
+      </ul>
+
+      <h3>ساخت و استفاده: یک مثال کامل</h3>
+
+      <p>
+        یک کتابخانه‌ی ساده برای محاسبات می‌سازیم و در یک برنامه‌ی کنسول از آن استفاده می‌کنیم.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">mkdir</span> Demo &amp;&amp; cd Demo
+<span class="kw">dotnet</span> new classlib -n MathTools
+<span class="kw">dotnet</span> new console  -n Calc
+<span class="kw">dotnet</span> add Calc reference MathTools</pre>
+      </div>
+
+      <p>
+        محتوای پیش‌فرض کتابخانه یک کلاس خالی <code>Class1</code> است. آن را حذف کنید و فایل <code>Calculator.cs</code> را بسازید:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — MathTools/Calculator.cs</span>
+        </div>
+        <pre><span class="kw">namespace</span> MathTools;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">Calculator</span>
+{
+    <span class="kw">public</span> <span class="kw">int</span> Add(<span class="kw">int</span> a, <span class="kw">int</span> b) =&gt; a + b;
+
+    <span class="kw">public</span> <span class="kw">double</span> Divide(<span class="kw">double</span> a, <span class="kw">double</span> b)
+    {
+        <span class="kw">if</span> (b == 0)
+            <span class="kw">throw</span> <span class="kw">new</span> DivideByZeroException(<span class="str">&quot;مقسوم‌علیه نمی‌تواند صفر باشد.&quot;</span>);
+        <span class="kw">return</span> a / b;
+    }
+}</pre>
+      </div>
+
+      <p>
+        حالا در برنامه‌ی کنسول از آن استفاده می‌کنیم:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — Calc/Program.cs</span>
+        </div>
+        <pre><span class="kw">using</span> MathTools;
+
+<span class="kw">var</span> calc = <span class="kw">new</span> <span class="cls">Calculator</span>();
+<span class="cls">Console</span>.WriteLine(calc.Add(3, 4));        <span class="cmt">// 7</span>
+<span class="cls">Console</span>.WriteLine(calc.Divide(10, 4));    <span class="cmt">// 2.5</span></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> run --project Calc</pre>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-label">توجه به public</span>
+        <p>
+          کلاس‌های کتابخانه به‌صورت پیش‌فرض <code>internal</code> هستند، یعنی فقط درون همان <bdi>Assembly</bdi> دیده می‌شوند. برای اینکه برنامه‌ی دیگر بتواند از کلاس استفاده کند باید آن را <code>public</code> تعریف کنید. اگر فراموش کنید، خطای <code>CS0122</code> یا «کلاس پیدا نمی‌شود» می‌گیرید.
+        </p>
+      </div>
+
+      <h3>فایل <bdi>csproj</bdi> کتابخانه</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML — MathTools.csproj</span>
+        </div>
+        <pre>&lt;<span class="kw">Project</span> Sdk=<span class="str">"Microsoft.NET.Sdk"</span>&gt;
+
+  &lt;<span class="kw">PropertyGroup</span>&gt;
+    &lt;<span class="kw">TargetFramework</span>&gt;net10.0&lt;/<span class="kw">TargetFramework</span>&gt;
+    &lt;<span class="kw">ImplicitUsings</span>&gt;enable&lt;/<span class="kw">ImplicitUsings</span>&gt;
+    &lt;<span class="kw">Nullable</span>&gt;enable&lt;/<span class="kw">Nullable</span>&gt;
+  &lt;/<span class="kw">PropertyGroup</span>&gt;
+
+&lt;/<span class="kw">Project</span>&gt;</pre>
+      </div>
+
+      <p>
+        همان‌طور که می‌بینید تفاوتی با پروژه‌ی کنسول جز نبودن <code>OutputType</code> نیست. پروژه‌ی کنسول <code>OutputType</code> برابر <code>Exe</code> دارد و کتابخانه مقدار پیش‌فرض <code>Library</code> را دارد.
+      </p>
+
+      <h3>انتخاب <bdi>TargetFramework</bdi> برای کتابخانه</h3>
+
+      <p>
+        اگر کتابخانه را فقط برای پروژه‌های خودتان می‌نویسید، همان نسخه‌ی پروژه‌های خودتان کافی است. اما اگر می‌خواهید دیگران هم از آن استفاده کنند، باید به سازگاری فکر کنید:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>هدف</th><th><bdi>TargetFramework</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>فقط برنامه‌های مدرن</td><td><code>net10.0</code> (یا <code>net11.0</code>)</td></tr>
+            <tr><td>هم مدرن، هم قدیمی</td><td><code>net10.0;netstandard2.0</code> (چندهدفه)</td></tr>
+            <tr><td>سازگاری با <bdi>.NET Framework</bdi> قدیمی</td><td><code>netstandard2.0</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">TargetFrameworks</span>&gt;net10.0;netstandard2.0&lt;/<span class="kw">TargetFrameworks</span>&gt;</pre>
+      </div>
+
+      <h3>ساخت بسته‌ی <bdi>NuGet</bdi></h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> pack -c Release
+<span class="cmt"># خروجی: bin/Release/MathTools.1.0.0.nupkg</span></pre>
+      </div>
+
+      <p>
+        فایل <code>.nupkg</code> در واقع یک فایل <bdi>ZIP</bdi> است که <code>.dll</code> کتابخانه و اطلاعات توصیفی (نام، نسخه، نویسنده) را دارد. می‌توانید آن را در <bdi>nuget.org</bdi> یا یک مخزن خصوصی منتشر کنید.
+      </p>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          <bdi>Class Library</bdi> قلب معماری دات‌نت است. ایده‌ی ساده این است: منطق را در کتابخانه بنویسید، برنامه‌ی اصلی (کنسول، وب، دسکتاپ) را فقط یک «پوسته»ی نازک روی آن نگه دارید.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s11">
+      <div class="section-head">
+        <span class="section-num">11</span>
+        <h2 class="section-title">بررسی فایل‌ها و پوشه‌های پروژه</h2>
+      </div>
+
+      <p>
+        بعد از <code>dotnet new console -n HelloApp</code> و یک بار <code>dotnet build</code>، پوشه‌ی پروژه این شکل را پیدا می‌کند:
+      </p>
+
+      <div class="ft-tree">
+        <ul><li><div class="ft-node ft-dir"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg><span class="ft-name">HelloApp/</span></div><ul><li><div class="ft-node ft-dir"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg><span class="ft-name">bin/</span><span class="ft-cmt">خروجی ساخت (ساخته می‌شود)</span></div><ul><li><div class="ft-node ft-dir"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg><span class="ft-name">Debug/</span></div><ul><li><div class="ft-node ft-dir"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg><span class="ft-name">net10.0/</span></div><ul><li><div class="ft-node ft-file"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Z"/></svg><span class="ft-name">HelloApp.dll</span><span class="ft-cmt">کد کامپایل‌شده (<bdi>IL</bdi>)</span></div></li><li><div class="ft-node ft-file"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Z"/></svg><span class="ft-name">HelloApp.pdb</span><span class="ft-cmt">اطلاعات دیباگ</span></div></li><li><div class="ft-node ft-file"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Z"/></svg><span class="ft-name">HelloApp.exe</span><span class="ft-cmt">اجراکننده (ویندوز)</span></div></li><li><div class="ft-node ft-file"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Z"/></svg><span class="ft-name">HelloApp.deps.json</span><span class="ft-cmt">فهرست وابستگی‌ها</span></div></li><li><div class="ft-node ft-file"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Z"/></svg><span class="ft-name">HelloApp.runtimeconfig.json</span><span class="ft-cmt">تنظیمات اجرا</span></div></li></ul></li></ul></li></ul></li><li><div class="ft-node ft-dir"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg><span class="ft-name">obj/</span><span class="ft-cmt">فایل‌های میانی (ساخته می‌شود)</span></div><ul><li><div class="ft-node ft-file"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Z"/></svg><span class="ft-name">project.assets.json</span><span class="ft-cmt">خروجی <bdi>restore</bdi></span></div></li><li><div class="ft-node ft-dir"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg><span class="ft-name">Debug/</span></div></li></ul></li><li><div class="ft-node ft-file"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Z"/></svg><span class="ft-name">HelloApp.csproj</span><span class="ft-cmt">فایل تعریف پروژه</span></div></li><li><div class="ft-node ft-file"><svg class="ft-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Z"/></svg><span class="ft-name">Program.cs</span><span class="ft-cmt">کد برنامه</span></div></li></ul></li></ul>
+      </div>
+
+      <p>
+        فقط دو فایل <code>HelloApp.csproj</code> و <code>Program.cs</code> را ما (یا قالب) می‌نویسیم و بقیه حاصل ساخت هستند.
+      </p>
+
+      <h3>پوشه‌ها و فایل‌ها یکی‌یکی</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>مورد</th><th>توضیح</th><th>در <bdi>Git</bdi> ثبت شود؟</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Program.cs</code></td><td>نقطه‌ی ورود برنامه و کد اصلی</td><td>بله</td></tr>
+            <tr><td><code>*.csproj</code></td><td>تنظیمات پروژه (فریم‌ورک، بسته‌ها، گزینه‌ها)</td><td>بله</td></tr>
+            <tr><td><code>bin/</code></td><td>خروجی نهایی ساخت (<code>.dll</code> و <code>.exe</code>)؛ به‌ازای هر <bdi>Configuration</bdi> و <bdi>TFM</bdi> یک زیرپوشه</td><td>خیر</td></tr>
+            <tr><td><code>obj/</code></td><td>فایل‌های موقت و میانی کامپایل و <bdi>restore</bdi></td><td>خیر</td></tr>
+            <tr><td><code>.sln / .slnx</code></td><td>فایل <bdi>Solution</bdi></td><td>بله</td></tr>
+            <tr><td><code>Properties/launchSettings.json</code></td><td>پروفایل‌های اجرا برای دیباگ (آرگومان، متغیر محیطی)</td><td>معمولاً بله</td></tr>
+            <tr><td><code>.vs/</code></td><td>کش و تنظیمات شخصی <bdi>Visual Studio</bdi></td><td>خیر</td></tr>
+            <tr><td><code>.vscode/</code></td><td>تنظیمات <bdi>VS Code</bdi> (<code>launch.json</code> و <code>tasks.json</code>)</td><td>اختیاری</td></tr>
+            <tr><td><code>.gitignore</code></td><td>فهرست فایل‌هایی که <bdi>Git</bdi> نادیده می‌گیرد</td><td>بله</td></tr>
+            <tr><td><code>.editorconfig</code></td><td>قوانین قالب‌بندی و استایل</td><td>بله</td></tr>
+            <tr><td><code>global.json</code></td><td>قفل نسخه‌ی <bdi>SDK</bdi></td><td>بله</td></tr>
+            <tr><td><code>Directory.Build.props</code></td><td>تنظیمات مشترک همه‌ی پروژه‌ها</td><td>بله</td></tr>
+            <tr><td><code>README.md</code></td><td>مستندات پروژه</td><td>بله</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>محتوای <bdi>bin/Debug/net10.0</bdi></h3>
+
+      <ul>
+        <li><strong><bdi>HelloApp.dll</bdi>:</strong> قلب برنامه؛ همان <bdi>Assembly</bdi> شامل <bdi>IL</bdi> و متادیتا.</li>
+        <li><strong><bdi>HelloApp.exe</bdi> (یا بدون پسوند در لینوکس):</strong> «اجراکننده‌ی بومی» (<bdi>apphost</bdi>) که فقط <code>dotnet HelloApp.dll</code> را برایتان صدا می‌زند.</li>
+        <li><strong><bdi>HelloApp.pdb</bdi>:</strong> اطلاعات نمادین که دیباگر را قادر می‌کند خط‌های کد را به دستورهای <bdi>IL</bdi> نگاشت کند.</li>
+        <li><strong><bdi>HelloApp.deps.json</bdi>:</strong> فهرست وابستگی‌های برنامه که <bdi>Runtime</bdi> هنگام راه‌اندازی می‌خواند.</li>
+        <li><strong><bdi>HelloApp.runtimeconfig.json</bdi>:</strong> مشخص می‌کند برنامه به کدام نسخه‌ی <bdi>Runtime</bdi> نیاز دارد.</li>
+      </ul>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">JSON — HelloApp.runtimeconfig.json</span>
+        </div>
+        <pre>{
+  &quot;runtimeOptions&quot;: {
+    &quot;tfm&quot;: &quot;net10.0&quot;,
+    &quot;framework&quot;: {
+      &quot;name&quot;: &quot;Microsoft.NETCore.App&quot;,
+      &quot;version&quot;: &quot;10.0.0&quot;
+    }
+  }
+}</pre>
+      </div>
+
+      <h3><bdi>Debug</bdi> و <bdi>Release</bdi></h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th><bdi>Debug</bdi></th><th><bdi>Release</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>هدف</td><td>توسعه و عیب‌یابی</td><td>انتشار نهایی</td></tr>
+            <tr><td>بهینه‌سازی</td><td>کم یا خاموش</td><td>فعال</td></tr>
+            <tr><td>اطلاعات دیباگ</td><td>کامل</td><td>کم‌تر</td></tr>
+            <tr><td>سرعت اجرا</td><td>کندتر</td><td>سریع‌تر</td></tr>
+            <tr><td>پوشه‌ی خروجی</td><td><code>bin/Debug/...</code></td><td><code>bin/Release/...</code></td></tr>
+            <tr><td>دستور</td><td><code>dotnet build</code></td><td><code>dotnet build -c Release</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-label">توصیه</span>
+        <p>
+          پوشه‌های <code>bin</code> و <code>obj</code> را هرگز در <bdi>Git</bdi> ثبت نکنید. با دستور <code>dotnet new gitignore</code> یک فایل <code>.gitignore</code> استاندارد برای دات‌نت می‌گیرید که همه‌ی این موارد را کنار می‌گذارد.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s12">
+      <div class="section-head">
+        <span class="section-num">12</span>
+        <h2 class="section-title">آشنایی با فایل <bdi>csproj</bdi></h2>
+      </div>
+
+      <p>
+        فایل <code>.csproj</code> (مخفف <bdi>C# Project</bdi>) یک فایل <bdi>XML</bdi> است که تعیین می‌کند پروژه چطور ساخته شود. در پروژه‌های قدیمی دات‌نت (<bdi>Framework</bdi>) این فایل صدها خط داشت. در قالب مدرن (بر پایه‌ی <bdi>SDK-style</bdi>) به چند خط ساده تبدیل شده است.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML — HelloApp.csproj</span>
+        </div>
+        <pre>&lt;<span class="kw">Project</span> Sdk=<span class="str">"Microsoft.NET.Sdk"</span>&gt;
+
+  &lt;<span class="kw">PropertyGroup</span>&gt;
+    &lt;<span class="kw">OutputType</span>&gt;Exe&lt;/<span class="kw">OutputType</span>&gt;
+    &lt;<span class="kw">TargetFramework</span>&gt;net10.0&lt;/<span class="kw">TargetFramework</span>&gt;
+    &lt;<span class="kw">ImplicitUsings</span>&gt;enable&lt;/<span class="kw">ImplicitUsings</span>&gt;
+    &lt;<span class="kw">Nullable</span>&gt;enable&lt;/<span class="kw">Nullable</span>&gt;
+  &lt;/<span class="kw">PropertyGroup</span>&gt;
+
+&lt;/<span class="kw">Project</span>&gt;</pre>
+      </div>
+
+      <h3>عنصرهای اصلی</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>عنصر</th><th>توضیح</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;Project Sdk="..."&gt;</code></td><td>نوع پروژه را مشخص می‌کند. <code>Microsoft.NET.Sdk</code> برای کنسول و کتابخانه، <code>Microsoft.NET.Sdk.Web</code> برای وب، <code>Microsoft.NET.Sdk.Worker</code> برای سرویس پس‌زمینه</td></tr>
+            <tr><td><code>&lt;PropertyGroup&gt;</code></td><td>گروهی از «ویژگی‌ها» (تنظیمات کلی پروژه)</td></tr>
+            <tr><td><code>&lt;OutputType&gt;</code></td><td><code>Exe</code> برنامه‌ی اجرایی، <code>Library</code> کتابخانه (پیش‌فرض)، <code>WinExe</code> برنامه‌ی ویندوزی بدون کنسول</td></tr>
+            <tr><td><code>&lt;TargetFramework&gt;</code></td><td>نسخه‌ی دات‌نت هدف (مبحث ۱۴)</td></tr>
+            <tr><td><code>&lt;ImplicitUsings&gt;</code></td><td>اگر <code>enable</code> باشد، <code>using</code>های پرکاربرد خودکار اضافه می‌شوند</td></tr>
+            <tr><td><code>&lt;Nullable&gt;</code></td><td>اگر <code>enable</code> باشد، تحلیل ایمنی <code>null</code> فعال است (بخش ۳)</td></tr>
+            <tr><td><code>&lt;ItemGroup&gt;</code></td><td>گروهی از «آیتم‌ها»: بسته‌ها، ارجاع‌ها و فایل‌ها</td></tr>
+            <tr><td><code>&lt;PackageReference&gt;</code></td><td>وابستگی به یک بسته‌ی <bdi>NuGet</bdi></td></tr>
+            <tr><td><code>&lt;ProjectReference&gt;</code></td><td>وابستگی به یک پروژه‌ی دیگر</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>مثال کامل‌تر</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML — App.csproj</span>
+        </div>
+        <pre>&lt;<span class="kw">Project</span> Sdk=<span class="str">"Microsoft.NET.Sdk"</span>&gt;
+
+  &lt;<span class="kw">PropertyGroup</span>&gt;
+    &lt;<span class="kw">OutputType</span>&gt;Exe&lt;/<span class="kw">OutputType</span>&gt;
+    &lt;<span class="kw">TargetFramework</span>&gt;net10.0&lt;/<span class="kw">TargetFramework</span>&gt;
+    &lt;<span class="kw">LangVersion</span>&gt;latest&lt;/<span class="kw">LangVersion</span>&gt;
+    &lt;<span class="kw">ImplicitUsings</span>&gt;enable&lt;/<span class="kw">ImplicitUsings</span>&gt;
+    &lt;<span class="kw">Nullable</span>&gt;enable&lt;/<span class="kw">Nullable</span>&gt;
+
+    &lt;<span class="kw">RootNamespace</span>&gt;MyCompany.App&lt;/<span class="kw">RootNamespace</span>&gt;
+    &lt;<span class="kw">AssemblyName</span>&gt;myapp&lt;/<span class="kw">AssemblyName</span>&gt;
+    &lt;<span class="kw">Version</span>&gt;1.2.0&lt;/<span class="kw">Version</span>&gt;
+    &lt;<span class="kw">Authors</span>&gt;Mehran Gholami Moghaddam&lt;/<span class="kw">Authors</span>&gt;
+
+    &lt;<span class="kw">TreatWarningsAsErrors</span>&gt;true&lt;/<span class="kw">TreatWarningsAsErrors</span>&gt;
+    &lt;<span class="kw">InvariantGlobalization</span>&gt;false&lt;/<span class="kw">InvariantGlobalization</span>&gt;
+  &lt;/<span class="kw">PropertyGroup</span>&gt;
+
+  &lt;<span class="kw">ItemGroup</span>&gt;
+    &lt;<span class="kw">PackageReference</span> Include=<span class="str">"Serilog"</span> Version=<span class="str">"4.2.0"</span> /&gt;
+    &lt;<span class="kw">ProjectReference</span> Include=<span class="str">"..\MyApp.Core\MyApp.Core.csproj"</span> /&gt;
+  &lt;/<span class="kw">ItemGroup</span>&gt;
+
+  &lt;<span class="kw">ItemGroup</span>&gt;
+    &lt;<span class="kw">Using</span> Include=<span class="str">"System.Text"</span> /&gt;
+    &lt;<span class="kw">Using</span> Include=<span class="str">"System.Text.Json"</span> /&gt;
+  &lt;/<span class="kw">ItemGroup</span>&gt;
+
+  &lt;<span class="kw">ItemGroup</span>&gt;
+    &lt;<span class="kw">None</span> Update=<span class="str">"appsettings.json"</span> CopyToOutputDirectory=<span class="str">"PreserveNewest"</span> /&gt;
+  &lt;/<span class="kw">ItemGroup</span>&gt;
+
+&lt;/<span class="kw">Project</span>&gt;</pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ویژگی</th><th>کاربرد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>LangVersion</code></td><td>نسخه‌ی زبان <bdi>C#</bdi>؛ <code>latest</code>، <code>preview</code> یا عدد مثل <code>13</code>. پیش‌فرض از <bdi>TargetFramework</bdi> تعیین می‌شود</td></tr>
+            <tr><td><code>RootNamespace</code></td><td>فضای نام پیش‌فرض فایل‌های جدید</td></tr>
+            <tr><td><code>AssemblyName</code></td><td>نام فایل خروجی</td></tr>
+            <tr><td><code>Version</code></td><td>نسخه‌ی <bdi>Assembly</bdi> و بسته</td></tr>
+            <tr><td><code>TreatWarningsAsErrors</code></td><td>هر هشدار را خطا حساب کن (کنترل کیفیت)</td></tr>
+            <tr><td><code>InvariantGlobalization</code></td><td>غیرفعال‌کردن داده‌های فرهنگ‌ها برای کاهش حجم (برنامه‌های <bdi>AOT</bdi> و کانتینر)</td></tr>
+            <tr><td><code>&lt;Using Include&gt;</code></td><td>همان <code>global using</code> از طریق فایل پروژه (مبحث ۲۲)</td></tr>
+            <tr><td><code>CopyToOutputDirectory</code></td><td>کپی فایل غیرکد به پوشه‌ی خروجی</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>شرط‌ها در <bdi>csproj</bdi></h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">PropertyGroup</span> Condition="&#x27;$(Configuration)&#x27; == &#x27;Release&#x27;"&gt;
+  &lt;<span class="kw">Optimize</span>&gt;true&lt;/<span class="kw">Optimize</span>&gt;
+  &lt;<span class="kw">DebugType</span>&gt;none&lt;/<span class="kw">DebugType</span>&gt;
+&lt;/<span class="kw">PropertyGroup</span>&gt;
+
+&lt;<span class="kw">ItemGroup</span> Condition="&#x27;$(OS)&#x27; == &#x27;Windows_NT&#x27;"&gt;
+  &lt;<span class="kw">PackageReference</span> Include=<span class="str">"Microsoft.Win32.Registry"</span> Version=<span class="str">"5.0.0"</span> /&gt;
+&lt;/<span class="kw">ItemGroup</span>&gt;</pre>
+      </div>
+
+      <h3>نکات کار با <bdi>csproj</bdi></h3>
+
+      <ul>
+        <li>در پروژه‌های <bdi>SDK-style</bdi>، همه‌ی فایل‌های <code>.cs</code> داخل پوشه‌ی پروژه <strong>خودکار</strong> کامپایل می‌شوند و لازم نیست آنها را در فایل ثبت کنید.</li>
+        <li>برای حذف یک فایل از کامپایل: <code>&lt;Compile Remove="Old/**" /&gt;</code>.</li>
+        <li>برای ویرایش در <bdi>Visual Studio</bdi>: روی پروژه دوبار کلیک کنید یا <bdi>Edit Project File</bdi> را انتخاب کنید؛ در <bdi>VS Code</bdi> فایل را مثل متن باز کنید.</li>
+        <li>بیشتر تنظیمات را با دستور <code>dotnet add package</code> و <code>dotnet add reference</code> هم می‌توانید بدون دست‌زدن مستقیم به فایل انجام دهید.</li>
+      </ul>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          اگر چند پروژه دارید و تنظیمات یکسانی لازم دارند (مثل <code>Nullable</code> و <code>TreatWarningsAsErrors</code>)، آنها را در یک فایل <code>Directory.Build.props</code> در ریشه‌ی <bdi>Solution</bdi> بگذارید تا برای همه اعمال شود و در هر <code>.csproj</code> تکرار نشود.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s13">
+      <div class="section-head">
+        <span class="section-num">13</span>
+        <h2 class="section-title">آشنایی با <bdi>MSBuild</bdi></h2>
+      </div>
+
+      <p>
+        <bdi>MSBuild</bdi> (<bdi>Microsoft Build Engine</bdi>) موتور ساخت پشت صحنه‌ی دات‌نت است. وقتی <code>dotnet build</code> را می‌زنید، <bdi>CLI</bdi> کار ساخت را به <bdi>MSBuild</bdi> می‌سپارد. همچنین <bdi>Visual Studio</bdi> هم برای ساخت از همین موتور استفاده می‌کند. فایل <code>.csproj</code> در واقع یک «فایل ورودی» برای <bdi>MSBuild</bdi> است.
+      </p>
+
+      <h3>مفاهیم اصلی <bdi>MSBuild</bdi></h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>مفهوم</th><th>توضیح</th><th>نمونه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>Property</bdi> (ویژگی)</td><td>یک مقدار نام‌دار؛ مثل متغیر</td><td><code>&lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;</code></td></tr>
+            <tr><td><bdi>Item</bdi> (آیتم)</td><td>فهرستی از فایل‌ها یا چیزهای دیگر</td><td><code>&lt;Compile Include="*.cs" /&gt;</code></td></tr>
+            <tr><td><bdi>Target</bdi> (هدف)</td><td>مجموعه‌ای از کارها با یک نام</td><td><code>Build</code>، <code>Restore</code>، <code>Clean</code></td></tr>
+            <tr><td><bdi>Task</bdi> (وظیفه)</td><td>کار کوچک واقعی؛ مثل کپی فایل یا اجرای کامپایلر</td><td><code>Csc</code>، <code>Copy</code>، <code>Exec</code></td></tr>
+            <tr><td><bdi>Condition</bdi> (شرط)</td><td>اجرای شرطی یک بخش</td><td><code>Condition="'$(Configuration)'=='Release'"</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        برای خواندن مقدار یک ویژگی از <code>$(نام)</code> استفاده می‌کنیم، مثل <code>$(Configuration)</code> یا <code>$(TargetFramework)</code>.
+      </p>
+
+      <h3>مراحل ساخت</h3>
+
+      <ol class="flow">
+        <li>
+          <strong><bdi>Restore</bdi></strong>
+          <span>بسته‌های <bdi>NuGet</bdi> را دانلود می‌کند و گراف وابستگی را می‌سازد.</span>
+        </li>
+        <li>
+          <strong><bdi>ResolveReferences</bdi></strong>
+          <span>همه‌ی ارجاع‌ها (بسته‌ها، پروژه‌ها، کتابخانه‌های فریم‌ورک) را پیدا می‌کند.</span>
+        </li>
+        <li>
+          <strong><bdi>CoreCompile</bdi></strong>
+          <span>کامپایلر <bdi>Roslyn</bdi> فایل‌های <code>.cs</code> را به <bdi>IL</bdi> تبدیل می‌کند و آنالایزرها اجرا می‌شوند.</span>
+        </li>
+        <li>
+          <strong><bdi>CopyFilesToOutputDirectory</bdi></strong>
+          <span>نتیجه‌ی ساخت و وابستگی‌ها را به <code>bin/</code> کپی می‌کند.</span>
+        </li>
+        <li>
+          <strong>(اختیاری) <bdi>Publish</bdi></strong>
+          <span>در صورت اجرای <code>dotnet publish</code> فایل‌ها را برای انتشار جمع‌آوری می‌کند.</span>
+        </li>
+      </ol>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          ساخت <strong>افزایشی</strong> (<bdi>Incremental</bdi>) است: اگر فایلی تغییر نکرده باشد، مرحله‌ی مربوط به آن دوباره اجرا نمی‌شود. به همین دلیل دومین <code>dotnet build</code> معمولاً خیلی سریع‌تر از اولی است.
+        </p>
+      </div>
+
+      <h3>استفاده‌ی عملی از <bdi>MSBuild</bdi> با <bdi>CLI</bdi></h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="cmt"># تغییر ویژگی‌ها از خط فرمان با -p:</span>
+<span class="kw">dotnet</span> build -p:Configuration=Release
+<span class="kw">dotnet</span> build -p:Version=2.0.1
+<span class="kw">dotnet</span> publish -p:PublishSingleFile=true
+
+<span class="cmt"># نمایش جزئیات ساخت</span>
+<span class="kw">dotnet</span> build -v:detailed
+
+<span class="cmt"># تولید لاگ باینری برای بررسی دقیق (با ابزار MSBuild Structured Log Viewer)</span>
+<span class="kw">dotnet</span> build -bl
+
+<span class="cmt"># دیدن مقدار نهایی ویژگی‌ها و آیتم‌ها</span>
+<span class="kw">dotnet</span> msbuild -getProperty:TargetFramework
+<span class="kw">dotnet</span> msbuild -getItem:Compile</pre>
+      </div>
+
+      <h3>نوشتن یک <bdi>Target</bdi> سفارشی</h3>
+
+      <p>
+        می‌توانید کارهای دلخواه را در فرآیند ساخت وارد کنید. مثلاً چاپ یک پیام پس از ساخت:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML — App.csproj</span>
+        </div>
+        <pre>&lt;<span class="kw">Target</span> Name=<span class="str">"SayDone"</span> AfterTargets=<span class="str">"Build"</span>&gt;
+  &lt;<span class="kw">Message</span> Importance=<span class="str">"high"</span> Text=<span class="str">"ساخت $(AssemblyName) با موفقیت تمام شد."</span> /&gt;
+&lt;/<span class="kw">Target</span>&gt;</pre>
+      </div>
+
+      <p>
+        <code>AfterTargets="Build"</code> یعنی «بعد از هدف <code>Build</code> اجرا شو». می‌توانید به‌جای <code>Message</code> از <code>Exec</code> برای اجرای هر دستور سیستمی یا <code>Copy</code> برای کپی فایل استفاده کنید.
+      </p>
+
+      <h3>فایل‌های سراسری <bdi>MSBuild</bdi></h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>فایل</th><th>کاربرد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Directory.Build.props</code></td><td>ویژگی‌های مشترک؛ <strong>قبل</strong> از <code>.csproj</code> خوانده می‌شود</td></tr>
+            <tr><td><code>Directory.Build.targets</code></td><td>هدف‌ها و تنظیمات نهایی؛ <strong>بعد</strong> از <code>.csproj</code> خوانده می‌شود</td></tr>
+            <tr><td><code>Directory.Packages.props</code></td><td>مدیریت متمرکز نسخه‌ی بسته‌ها (مبحث ۱۷)</td></tr>
+            <tr><td><code>nuget.config</code></td><td>تنظیمات منابع <bdi>NuGet</bdi></td></tr>
+            <tr><td><code>global.json</code></td><td>تعیین نسخه‌ی <bdi>SDK</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML — Directory.Build.props</span>
+        </div>
+        <pre>&lt;<span class="kw">Project</span>&gt;
+  &lt;<span class="kw">PropertyGroup</span>&gt;
+    &lt;<span class="kw">LangVersion</span>&gt;latest&lt;/<span class="kw">LangVersion</span>&gt;
+    &lt;<span class="kw">Nullable</span>&gt;enable&lt;/<span class="kw">Nullable</span>&gt;
+    &lt;<span class="kw">ImplicitUsings</span>&gt;enable&lt;/<span class="kw">ImplicitUsings</span>&gt;
+    &lt;<span class="kw">TreatWarningsAsErrors</span>&gt;true&lt;/<span class="kw">TreatWarningsAsErrors</span>&gt;
+    &lt;<span class="kw">Company</span>&gt;My Company&lt;/<span class="kw">Company</span>&gt;
+  &lt;/<span class="kw">PropertyGroup</span>&gt;
+&lt;/<span class="kw">Project</span>&gt;</pre>
+      </div>
+
+      <p>
+        این فایل را در ریشه‌ی <bdi>Solution</bdi> بگذارید؛ همه‌ی پروژه‌های زیرمجموعه به‌صورت خودکار آن را اعمال می‌کنند.
+      </p>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          لازم نیست <bdi>MSBuild</bdi> را در عمق بشناسید، اما باید بدانید <code>.csproj</code> فقط یک فایل <bdi>XML</bdi> نیست و برنامه‌ی ساخت است. هر بار که ویژگی و آیتمی می‌نویسید، در حال تنظیم ورودی <bdi>MSBuild</bdi> هستید.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s14">
+      <div class="section-head">
+        <span class="section-num">14</span>
+        <h2 class="section-title">آشنایی با <bdi>TFM</bdi> و <bdi>Framework Target</bdi></h2>
+      </div>
+
+      <p>
+        <bdi>TFM</bdi> یا <bdi>Target Framework Moniker</bdi> یک نام کوتاه برای مشخص‌کردن «پلتفرم هدف» پروژه است. وقتی در <code>.csproj</code> می‌نویسید <code>net10.0</code>، یعنی «این پروژه برای دات‌نت ۱۰ ساخته می‌شود». این انتخاب تعیین می‌کند چه <bdi>API</bdi>هایی در دسترس شما باشد، چه نسخه‌ای از زبان <bdi>C#</bdi> به‌صورت پیش‌فرض استفاده شود و پروژه روی کدام <bdi>Runtime</bdi>ها اجرا شود.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">TargetFramework</span>&gt;net10.0&lt;/<span class="kw">TargetFramework</span>&gt;</pre>
+      </div>
+
+      <h3><bdi>TFM</bdi>های رایج</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th><bdi>TFM</bdi></th><th>معنی</th><th>توضیح</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>net10.0</bdi></td><td><bdi>.NET 10</bdi></td><td>نسخه‌ی <bdi>LTS</bdi> فعلی</td></tr>
+            <tr><td><bdi>net11.0</bdi></td><td><bdi>.NET 11</bdi></td><td>نسخه‌ی <bdi>STS</bdi> جدید (نوامبر ۲۰۲۶)</td></tr>
+            <tr><td><bdi>net10.0-windows</bdi></td><td><bdi>.NET 10</bdi> فقط ویندوز</td><td>برای <bdi>WPF</bdi>، <bdi>WinForms</bdi> و <bdi>API</bdi>های ویندوز</td></tr>
+            <tr><td><bdi>net10.0-android</bdi></td><td><bdi>.NET 10</bdi> برای اندروید</td><td>برای <bdi>MAUI</bdi> و موبایل</td></tr>
+            <tr><td><bdi>net10.0-ios</bdi></td><td><bdi>.NET 10</bdi> برای <bdi>iOS</bdi></td><td>برای <bdi>MAUI</bdi> و موبایل</td></tr>
+            <tr><td><bdi>netstandard2.0</bdi> / 2.1</td><td><bdi>.NET Standard</bdi></td><td>برای کتابخانه‌هایی که باید با چند پلتفرم قدیمی و جدید سازگار باشند</td></tr>
+            <tr><td><bdi>net48</bdi></td><td><bdi>.NET Framework 4.8</bdi></td><td>پروژه‌های قدیمی فقط ویندوز</td></tr>
+            <tr><td><bdi>netcoreapp3.1</bdi></td><td><bdi>.NET Core 3.1</bdi></td><td>قدیمی و بدون پشتیبانی</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          قاعده‌ی نام‌گذاری: از <bdi>.NET 5</bdi> به بعد نام <code>net</code> + شماره‌ی نسخه (مثل <code>net8.0</code>) است. نام قدیمی <code>netcoreapp</code> برای نسخه‌های ۱ تا ۳٫۱ بود و <code>net48</code> (بدون نقطه) برای <bdi>.NET Framework</bdi> است. دو دسته را نباید اشتباه گرفت.
+        </p>
+      </div>
+
+      <h3>رابطه‌ی <bdi>TFM</bdi> با نسخه‌ی زبان <bdi>C#</bdi></h3>
+
+      <p>
+        اگر <code>LangVersion</code> را مشخص نکنید، نسخه‌ی زبان از روی <bdi>TFM</bdi> تعیین می‌شود. هر <bdi>SDK</bdi> جدید می‌تواند نسخه‌ی قدیمی‌تر را هم بسازد، اما قابلیت‌هایی که به پشتیبانی <bdi>Runtime</bdi> وابسته‌اند فقط در <bdi>TFM</bdi> مناسب کار می‌کنند.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th><bdi>TFM</bdi></th><th>نسخه‌ی پیش‌فرض <bdi>C#</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>net8.0</bdi></td><td><bdi>C# 12</bdi></td></tr>
+            <tr><td><bdi>net9.0</bdi></td><td><bdi>C# 13</bdi></td></tr>
+            <tr><td><bdi>net10.0</bdi></td><td><bdi>C# 14</bdi></td></tr>
+            <tr><td><bdi>net11.0</bdi></td><td><bdi>C# 15</bdi></td></tr>
+            <tr><td><bdi>netstandard2.0</bdi> / <bdi>net48</bdi></td><td><bdi>C# 7.3</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-label">توجه</span>
+        <p>
+          می‌توانید با <code>&lt;LangVersion&gt;latest&lt;/LangVersion&gt;</code> نسخه‌ی زبان را بالاتر ببرید، اما بعضی قابلیت‌ها (مثل <bdi>Span</bdi> یا کلاس‌های جدید) را به‌دلیل نبودن <bdi>API</bdi> مربوط در فریم‌ورک هدف نمی‌توانید استفاده کنید. نسخه‌ی زبان و نسخه‌ی <bdi>API</bdi> دو مفهوم جدا هستند.
+        </p>
+      </div>
+
+      <h3>چندهدفه کردن پروژه (<bdi>Multi-targeting</bdi>)</h3>
+
+      <p>
+        گاهی می‌خواهید یک کتابخانه برای چند فریم‌ورک ساخته شود. در این حالت از <code>TargetFrameworks</code> (جمع) استفاده کنید:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">TargetFrameworks</span>&gt;net10.0;net9.0;netstandard2.0&lt;/<span class="kw">TargetFrameworks</span>&gt;</pre>
+      </div>
+
+      <p>
+        در خروجی برای هر هدف یک زیرپوشه ساخته می‌شود (<code>bin/Debug/net10.0/</code> و غیره). اگر بخواهید بخشی از کد فقط برای یک هدف کامپایل شود، از <bdi>Conditional Compilation</bdi> استفاده کنید:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre>#<span class="kw">if</span> NET10_0_OR_GREATER
+    <span class="cmt">// کدی که فقط در .NET 10 به بعد کامپایل می‌شود</span>
+    <span class="kw">var</span> items = <span class="kw">new</span>[] { 1, 2, 3 }.<span class="cls">Order</span>();
+#elif NETSTANDARD2_0
+    <span class="kw">var</span> items = <span class="kw">new</span>[] { 1, 2, 3 }.OrderBy(x =&gt; x);
+#endif</pre>
+      </div>
+
+      <p>
+        نمادهایی مثل <code>NET10_0</code>، <code>NET10_0_OR_GREATER</code> و <code>NETSTANDARD2_0</code> را خود <bdi>SDK</bdi> بر اساس <bdi>TFM</bdi> تعریف می‌کند. (در بخش ۱ به <bdi>Preprocessor Directives</bdi> می‌پردازیم.)
+      </p>
+
+      <h3><bdi>Framework Target</bdi> و <bdi>RuntimeIdentifier</bdi></h3>
+
+      <p>
+        <bdi>TFM</bdi> می‌گوید «برای کدام نسخه‌ی دات‌نت»، و <bdi>RID</bdi> (<bdi>Runtime Identifier</bdi>) می‌گوید «برای کدام سیستم‌عامل و معماری». ترکیب این دو مشخص می‌کند خروجی چه چیزی باشد:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th><bdi>RID</bdi></th><th>سیستم‌عامل و معماری</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>win-x64</bdi></td><td>ویندوز ۶۴ بیتی</td></tr>
+            <tr><td><bdi>win-arm64</bdi></td><td>ویندوز روی پردازنده‌ی <bdi>ARM</bdi></td></tr>
+            <tr><td><bdi>linux-x64</bdi></td><td>لینوکس ۶۴ بیتی</td></tr>
+            <tr><td><bdi>linux-arm64</bdi></td><td>لینوکس روی <bdi>ARM</bdi> (مثل <bdi>Raspberry Pi</bdi> یا سرورهای <bdi>ARM</bdi>)</td></tr>
+            <tr><td><bdi>osx-arm64</bdi></td><td>مک با پردازنده‌ی <bdi>Apple Silicon</bdi></td></tr>
+            <tr><td><bdi>osx-x64</bdi></td><td>مک با پردازنده‌ی <bdi>Intel</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        اگر <bdi>RID</bdi> را نگویید، پروژه <bdi>Portable</bdi> ساخته می‌شود و روی هر سیستمی که <bdi>Runtime</bdi> مناسب داشته باشد اجرا می‌شود.
+      </p>
+
+    </section>
+
+    <section class="section fade-in" id="s15">
+      <div class="section-head">
+        <span class="section-num">15</span>
+        <h2 class="section-title">تفاوت <bdi>SDK</bdi>، <bdi>Runtime</bdi> و <bdi>Targeting Pack</bdi></h2>
+      </div>
+
+      <p>
+        این سه مفهوم در پیام‌های خطا زیاد دیده می‌شوند و شناخت درست‌شان کمک می‌کند خطاها را سریع‌تر بفهمید.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th><bdi>SDK</bdi></th><th><bdi>Runtime</bdi></th><th><bdi>Targeting Pack</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>نقش</td><td>ابزار ساخت</td><td>موتور اجرا</td><td>معرفی <bdi>API</bdi>های نسخه‌ی هدف به کامپایلر</td></tr>
+            <tr><td>هنگام</td><td>ساخت (<bdi>Build</bdi>)</td><td>اجرا (<bdi>Run</bdi>)</td><td>ساخت (<bdi>Build</bdi>)</td></tr>
+            <tr><td>شامل</td><td><bdi>CLI</bdi>، <bdi>Roslyn</bdi>، <bdi>MSBuild</bdi>، <bdi>NuGet</bdi>، قالب‌ها</td><td><bdi>CLR</bdi>، کتابخانه‌های پیاده‌سازی (<bdi>System.Private.CoreLib</bdi> و ...)</td><td><bdi>Reference Assemblies</bdi> (فقط امضای متدها، بدون پیاده‌سازی)</td></tr>
+            <tr><td>مسیر در ویندوز</td><td><code>C:\Program Files\dotnet\sdk</code></td><td><code>C:\Program Files\dotnet\shared</code></td><td><code>C:\Program Files\dotnet\packs</code></td></tr>
+            <tr><td>کجا لازم است؟</td><td>ماشین توسعه‌دهنده و <bdi>CI</bdi></td><td>هر ماشینی که برنامه را اجرا می‌کند</td><td>ماشین توسعه‌دهنده و <bdi>CI</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><bdi>Targeting Pack</bdi> چیست؟</h3>
+
+      <p>
+        وقتی پروژه‌ای برای <code>net10.0</code> می‌سازید، کامپایلر باید بداند در آن نسخه چه کلاس‌ها و متدهایی وجود دارند تا بتواند صحت کد شما را بررسی کند. این اطلاعات در <bdi>Targeting Pack</bdi> قرار دارند: مجموعه‌ای از <bdi>Reference Assemblies</bdi> که فقط شکل ظاهری <bdi>API</bdi> را دارند. در زمان اجرا، پیاده‌سازی واقعی از <bdi>Runtime</bdi> می‌آید. اگر <bdi>Targeting Pack</bdi> مربوط به یک نسخه موجود نباشد، <bdi>NuGet</bdi> آن را هنگام <bdi>restore</bdi> خودکار دانلود می‌کند.
+      </p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SDK، Runtime و Targeting Pack"><text x="350" y="26" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="700">چه چیزی در کدام مرحله لازم است؟</text><rect x="40" y="50" width="280" height="110" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/><text x="180.0" y="104.0" text-anchor="middle" fill="#58a6ff" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">مرحله‌ی ساخت</text><text x="180.0" y="123.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">SDK + Targeting Pack</text><rect x="380" y="50" width="280" height="110" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/><text x="520.0" y="104.0" text-anchor="middle" fill="#3fb950" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">مرحله‌ی اجرا</text><text x="520.0" y="123.0" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">Runtime فقط</text><line x1="320" y1="105" x2="380" y2="105" stroke="#6e7681" stroke-width="2"/><text x="350" y="195" text-anchor="middle" fill="#8b949e" font-family="Vazirmatn, sans-serif" font-size="12">خروجی ساخت (dll) با Runtime اجرا می‌شود</text></svg>
+        <div class="diagram-caption">
+          روی ماشین تولید (سرور) معمولاً فقط <bdi>Runtime</bdi> کافی است؛ <bdi>SDK</bdi> و <bdi>Targeting Pack</bdi> برای ساخت لازم‌اند
+        </div>
+      </div>
+
+      <h3>خطاهای رایج مرتبط</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>پیام</th><th>یعنی</th><th>راه‌حل</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>NETSDK1045: The current .NET SDK does not support targeting .NET X</bdi></td><td><bdi>SDK</bdi> نصب‌شده نسخه‌ی هدف را نمی‌شناسد (مثلاً <bdi>SDK</bdi> قدیمی‌تر از <bdi>TFM</bdi>)</td><td><bdi>SDK</bdi> جدیدتر نصب کنید</td></tr>
+            <tr><td><bdi>You must install or update .NET to run this application</bdi></td><td><bdi>Runtime</bdi> مناسب روی این ماشین نصب نیست</td><td><bdi>Runtime</bdi> مناسب نصب کنید یا برنامه را <bdi>Self-contained</bdi> منتشر کنید</td></tr>
+            <tr><td><bdi>Framework</bdi>: '<bdi>Microsoft.NETCore.App</bdi>', <bdi>version</bdi> '<bdi>X</bdi>' <bdi>not found</bdi></td><td>نسخه‌ی <bdi>Runtime</bdi> مورد نیاز پیدا نشد</td><td>مشابه بالا یا استفاده از <code>RollForward</code></td></tr>
+            <tr><td><bdi>NU1101 Unable to find package</bdi></td><td>بسته در منابع <bdi>NuGet</bdi> پیدا نشد</td><td>نام و منبع را بررسی کنید</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><bdi>RollForward</bdi> — اجازه‌ی استفاده از <bdi>Runtime</bdi> جدیدتر</h3>
+
+      <p>
+        به‌صورت پیش‌فرض برنامه‌ای که برای <bdi>.NET 10</bdi> ساخته شده روی <bdi>.NET 10.0.x</bdi> (هر وصله) اجرا می‌شود. اگر بخواهید روی نسخه‌ی اصلی بالاتر هم اجرا شود، <code>RollForward</code> را تنظیم کنید:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">RollForward</span>&gt;Major&lt;/<span class="kw">RollForward</span>&gt;</pre>
+      </div>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          ساخت = <bdi>SDK</bdi> + <bdi>Targeting Pack</bdi>. اجرا = <bdi>Runtime</bdi>. <bdi>SDK</bdi> همیشه شامل <bdi>Runtime</bdi> هم هست، اما سرور تولید به <bdi>SDK</bdi> نیاز ندارد. اگر <bdi>Runtime</bdi> را نمی‌خواهید نصب کنید، برنامه را <bdi>Self-contained</bdi> منتشر کنید (مبحث ۲۴).
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s16">
+      <div class="section-head">
+        <span class="section-num">16</span>
+        <h2 class="section-title">آشنایی با <bdi>NuGet</bdi> و مدیریت <bdi>Package</bdi>ها</h2>
+      </div>
+
+      <p>
+        <bdi>NuGet</bdi> مدیر بسته‌ی رسمی دات‌نت است؛ مثل <bdi>npm</bdi> در جاوااسکریپت و <bdi>pip</bdi> در پایتون. «بسته» (<bdi>Package</bdi>) یک کتابخانه‌ی آماده است که دیگران نوشته‌اند و شما می‌توانید به پروژه‌تان اضافه کنید. بزرگ‌ترین مخزن عمومی آن <bdi>nuget.org</bdi> است و صدها هزار بسته دارد.
+      </p>
+
+      <h3>بسته‌ها چه چیزهایی هستند؟</h3>
+
+      <ul>
+        <li>فایل <code>.nupkg</code> که یک آرشیو <bdi>ZIP</bdi> است و شامل <code>.dll</code> کتابخانه به‌ازای هر <bdi>TFM</bdi>، فایل <code>.nuspec</code> (مشخصات)، و گاهی آنالایزرها، فایل‌های <bdi>MSBuild</bdi> و مستندات است.</li>
+        <li>هر بسته نام یکتا و نسخه دارد (مثل <code>Serilog 4.2.0</code>).</li>
+        <li>بسته می‌تواند به بسته‌های دیگر وابسته باشد (<bdi>Transitive Dependencies</bdi>).</li>
+      </ul>
+
+      <h3>بسته‌های پرکاربرد</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>بسته</th><th>کاربرد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>Newtonsoft.Json</bdi></td><td>کار با <bdi>JSON</bdi> (قدیمی‌تر؛ <code>System.Text.Json</code> داخلی است)</td></tr>
+            <tr><td><bdi>Serilog</bdi></td><td>ثبت لاگ</td></tr>
+            <tr><td><bdi>Dapper</bdi></td><td>دسترسی ساده به پایگاه داده</td></tr>
+            <tr><td><bdi>AutoMapper</bdi> / <bdi>Mapster</bdi></td><td>نگاشت اشیا</td></tr>
+            <tr><td><bdi>FluentValidation</bdi></td><td>اعتبارسنجی</td></tr>
+            <tr><td><bdi>xunit</bdi> / <bdi>NUnit</bdi> / <bdi>MSTest</bdi></td><td>چارچوب‌های تست</td></tr>
+            <tr><td><bdi>Moq</bdi> / <bdi>NSubstitute</bdi></td><td>ساخت <bdi>Mock</bdi> برای تست</td></tr>
+            <tr><td><bdi>BenchmarkDotNet</bdi></td><td>سنجش کارایی</td></tr>
+            <tr><td><bdi>Polly</bdi></td><td>سیاست‌های تلاش مجدد و مقاومت</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>کار با <bdi>NuGet</bdi> از <bdi>CLI</bdi></h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> add package Serilog                     <span class="cmt"># آخرین نسخه پایدار</span>
+<span class="kw">dotnet</span> add package Serilog --version 4.2.0     <span class="cmt"># نسخه مشخص</span>
+<span class="kw">dotnet</span> add package Serilog --prerelease        <span class="cmt"># نسخه‌های آزمایشی</span>
+
+<span class="kw">dotnet</span> remove package Serilog                  <span class="cmt"># حذف</span>
+
+<span class="kw">dotnet</span> list package                            <span class="cmt"># بسته‌های پروژه</span>
+<span class="kw">dotnet</span> list package --outdated                 <span class="cmt"># بسته‌های قدیمی</span>
+<span class="kw">dotnet</span> list package --vulnerable               <span class="cmt"># بسته‌های آسیب‌پذیر</span>
+<span class="kw">dotnet</span> list package --include-transitive       <span class="cmt"># با وابستگی‌های غیرمستقیم</span></pre>
+      </div>
+
+      <p>
+        هر دستور <code>add package</code> یک خط به <code>.csproj</code> اضافه می‌کند و <code>restore</code> را اجرا می‌کند:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">PackageReference</span> Include=<span class="str">"Serilog"</span> Version=<span class="str">"4.2.0"</span> /&gt;</pre>
+      </div>
+
+      <h3>در <bdi>Visual Studio</bdi> و <bdi>VS Code</bdi></h3>
+
+      <ul>
+        <li><strong><bdi>Visual Studio</bdi>:</strong> راست‌کلیک روی پروژه و <bdi>Manage NuGet Packages</bdi>.</li>
+        <li><strong><bdi>VS Code</bdi>:</strong> با <bdi>C# Dev Kit</bdi> از منوی <bdi>Solution Explorer</bdi> یا همان دستور <code>dotnet add package</code>.</li>
+      </ul>
+
+      <h3>منابع و کش</h3>
+
+      <p>
+        <bdi>NuGet</bdi> بسته‌ها را از «منبع» (<bdi>Source</bdi>) دریافت می‌کند. منبع پیش‌فرض <bdi>nuget.org</bdi> است، اما می‌توانید منبع خصوصی شرکت یا پوشه‌ی محلی هم تعریف کنید. تنظیمات در فایل <code>nuget.config</code> قرار دارد:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML — nuget.config</span>
+        </div>
+        <pre>&lt;?xml version=<span class="str">"1.0"</span> encoding=<span class="str">"utf-8"</span>?&gt;
+&lt;<span class="kw">configuration</span>&gt;
+  &lt;<span class="kw">packageSources</span>&gt;
+    &lt;<span class="kw">clear</span> /&gt;
+    &lt;<span class="kw">add</span> key=<span class="str">"nuget.org"</span> value=<span class="str">"https://api.nuget.org/v3/index.json"</span> /&gt;
+    &lt;<span class="kw">add</span> key=<span class="str">"local"</span> value=<span class="str">"./local-packages"</span> /&gt;
+  &lt;/<span class="kw">packageSources</span>&gt;
+&lt;/<span class="kw">configuration</span>&gt;</pre>
+      </div>
+
+      <p>
+        بسته‌های دانلودشده یک‌بار در پوشه‌ی کش سراسری ذخیره می‌شوند (<code>%USERPROFILE%\.nuget\packages</code> در ویندوز و <code>~/.nuget/packages</code> در لینوکس و مک)، پس بسته‌ی مشترک بین پروژه‌ها دوباره دانلود نمی‌شود. برای پاک‌کردن کش: <code>dotnet nuget locals all --clear</code>.
+      </p>
+
+      <h3>ملاحظات امنیتی</h3>
+
+      <ul>
+        <li>قبل از افزودن بسته‌ی ناشناس، تعداد دانلود، سازنده و مخزن کد آن را بررسی کنید. بسته‌های جعلی با نام شبیه بسته‌های معروف وجود دارند (<bdi>Typosquatting</bdi>).</li>
+        <li>از <code>dotnet list package --vulnerable</code> برای یافتن آسیب‌پذیری‌های شناخته‌شده استفاده کنید.</li>
+        <li>امنیت برنامه‌نویسی را در بخش ۱۶ جزوه بیشتر بررسی می‌کنیم.</li>
+      </ul>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          <bdi>NuGet</bdi> چرخ را دوباره اختراع نمی‌کند: برای کارهای رایج (<bdi>JSON</bdi>، لاگ، تست و ...) اول ببینید بسته‌ی خوبی وجود دارد یا نه. اما هر بسته یک وابستگی است؛ فقط چیزهایی را اضافه کنید که واقعاً لازم دارید.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s17">
+      <div class="section-head">
+        <span class="section-num">17</span>
+        <h2 class="section-title"><bdi>PackageReference</bdi> و مدیریت نسخه‌ی پکیج‌ها</h2>
+      </div>
+
+      <p>
+        در <code>.csproj</code> هر بسته با یک عنصر <code>PackageReference</code> معرفی می‌شود. این نام «ارجاع به بسته» است و جایگزین روش قدیمی <code>packages.config</code> شده است.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">ItemGroup</span>&gt;
+  &lt;<span class="kw">PackageReference</span> Include=<span class="str">"Serilog"</span> Version=<span class="str">"4.2.0"</span> /&gt;
+  &lt;<span class="kw">PackageReference</span> Include=<span class="str">"Serilog.Sinks.Console"</span> Version=<span class="str">"6.0.0"</span> /&gt;
+&lt;/<span class="kw">ItemGroup</span>&gt;</pre>
+      </div>
+
+      <ul>
+        <li><code>Include</code>: شناسه‌ی بسته.</li>
+        <li><code>Version</code>: نسخه یا بازه‌ی مجاز نسخه.</li>
+        <li>وابستگی‌های غیرمستقیم را لازم نیست بنویسید؛ <bdi>NuGet</bdi> خودش آنها را پیدا می‌کند.</li>
+      </ul>
+
+      <h3>نسخه‌گذاری معنایی (<bdi>SemVer</bdi>)</h3>
+
+      <p>
+        بیشتر بسته‌ها از <bdi>Semantic Versioning</bdi> پیروی می‌کنند. نسخه سه عدد دارد: <code>MAJOR.MINOR.PATCH</code>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>بخش</th><th>چه موقع زیاد می‌شود؟</th><th>مثال</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>MAJOR</bdi></td><td>تغییر ناسازگار با نسخه‌ی قبل (<bdi>Breaking Change</bdi>)</td><td><code>3.0.0 → 4.0.0</code></td></tr>
+            <tr><td><bdi>MINOR</bdi></td><td>قابلیت جدید سازگار با قبل</td><td><code>4.1.0 → 4.2.0</code></td></tr>
+            <tr><td><bdi>PATCH</bdi></td><td>رفع باگ بدون تغییر در <bdi>API</bdi></td><td><code>4.2.0 → 4.2.1</code></td></tr>
+            <tr><td>پسوند</td><td>نسخه‌ی پیش‌انتشار</td><td><code>5.0.0-beta.1</code>، <code>-rc.1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>بازه‌ی نسخه‌ها</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>نوشتار</th><th>معنی</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>1.0.0</code></td><td>نسخه‌ی ۱٫۰٫۰ یا بالاتر (کمینه)</td></tr>
+            <tr><td><code>[1.0.0]</code></td><td>دقیقاً همین نسخه</td></tr>
+            <tr><td><code>[1.0.0, 2.0.0)</code></td><td>از ۱٫۰٫۰ (شامل) تا ۲٫۰٫۰ (غیرشامل)</td></tr>
+            <tr><td><code>(1.0.0, )</code></td><td>بالاتر از ۱٫۰٫۰ (غیرشامل)</td></tr>
+            <tr><td><code>1.*</code></td><td>نسخه‌ی شناور؛ جدیدترین ۱٫<bdi>x</bdi></td></tr>
+            <tr><td><code>*</code></td><td>همیشه جدیدترین (توصیه نمی‌شود)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-label">توصیه</span>
+        <p>
+          نسخه‌ی شناور (<code>*</code>) باعث می‌شود ساخت پروژه در دو زمان مختلف نتیجه‌ی متفاوت بدهد و پیش‌بینی‌ناپذیر است. برای پروژه‌های جدی نسخه را ثابت کنید و ارتقا را به‌صورت آگاهانه انجام دهید.
+        </p>
+      </div>
+
+      <p>
+        وقتی هیچ بازه‌ای نگویید، <bdi>NuGet</bdi> «کمترین نسخه‌ی کافی» را انتخاب می‌کند (<bdi>Lowest Applicable Version</bdi>)، نه جدیدترین. این سیاست ساخت را قابل پیش‌بینی می‌کند.
+      </p>
+
+      <h3>وابستگی‌های غیرمستقیم و تداخل نسخه</h3>
+
+      <p>
+        اگر پروژه‌ی شما به بسته‌ی <code>A</code> وابسته باشد و <code>A</code> به <code>B 1.0</code> نیاز داشته باشد، <code>B</code> یک وابستگی <bdi>Transitive</bdi> است. حالا اگر بسته‌ی <code>C</code> هم به <code>B 2.0</code> نیاز داشته باشد، <bdi>NuGet</bdi> نسخه‌ی بالاتر را انتخاب می‌کند (قاعده‌ی «نزدیک‌ترین نسخه برنده است» یا <bdi>Nearest Wins</bdi>). این تداخل‌ها گاهی هشدار <code>NU1608</code> یا <code>NU1605</code> (کاهش نسخه) می‌دهند. برای دیدن گراف کامل:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> list package --include-transitive</pre>
+      </div>
+
+      <h3>کنترل جزئیات با <bdi>PrivateAssets</bdi> و <bdi>IncludeAssets</bdi></h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">PackageReference</span> Include=<span class="str">"StyleCop.Analyzers"</span> Version=<span class="str">"1.2.0-beta.556"</span>&gt;
+  &lt;<span class="kw">PrivateAssets</span>&gt;all&lt;/<span class="kw">PrivateAssets</span>&gt;
+  &lt;<span class="kw">IncludeAssets</span>&gt;runtime; build; native; contentfiles; analyzers&lt;/<span class="kw">IncludeAssets</span>&gt;
+&lt;/<span class="kw">PackageReference</span>&gt;</pre>
+      </div>
+
+      <p>
+        <code>PrivateAssets="all"</code> یعنی این بسته فقط برای ساخت همین پروژه است و به پروژه‌هایی که به این پروژه ارجاع می‌دهند منتقل نمی‌شود. برای ابزارهای تحلیل کد و تست، این تنظیم رایج است.
+      </p>
+
+      <h3>مدیریت متمرکز نسخه‌ها (<bdi>Central Package Management</bdi>)</h3>
+
+      <p>
+        در یک <bdi>Solution</bdi> چند پروژه‌ای، ممکن است <code>Serilog</code> در پنج پروژه با نسخه‌های متفاوت نوشته شود. راه‌حل مدرن این است که نسخه‌ها را فقط یک جا (فایل <code>Directory.Packages.props</code>) تعریف کنیم:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML — Directory.Packages.props</span>
+        </div>
+        <pre>&lt;<span class="kw">Project</span>&gt;
+  &lt;<span class="kw">PropertyGroup</span>&gt;
+    &lt;<span class="kw">ManagePackageVersionsCentrally</span>&gt;true&lt;/<span class="kw">ManagePackageVersionsCentrally</span>&gt;
+  &lt;/<span class="kw">PropertyGroup</span>&gt;
+  &lt;<span class="kw">ItemGroup</span>&gt;
+    &lt;<span class="kw">PackageVersion</span> Include=<span class="str">"Serilog"</span> Version=<span class="str">"4.2.0"</span> /&gt;
+    &lt;<span class="kw">PackageVersion</span> Include=<span class="str">"xunit"</span> Version=<span class="str">"2.9.2"</span> /&gt;
+  &lt;/<span class="kw">ItemGroup</span>&gt;
+&lt;/<span class="kw">Project</span>&gt;</pre>
+      </div>
+
+      <p>
+        بعد در هر پروژه فقط نام بسته را می‌نویسیم و نسخه را حذف می‌کنیم:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML — App.csproj</span>
+        </div>
+        <pre>&lt;<span class="kw">PackageReference</span> Include=<span class="str">"Serilog"</span> /&gt;</pre>
+      </div>
+
+      <h3>قفل کردن گراف وابستگی</h3>
+
+      <p>
+        برای ساخت کاملاً تکرارپذیر، قابلیت <bdi>Lock File</bdi> را فعال کنید تا نسخه‌ی دقیق همه‌ی وابستگی‌ها (حتی غیرمستقیم) در فایل <code>packages.lock.json</code> ثبت شود:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">PropertyGroup</span>&gt;
+  &lt;<span class="kw">RestorePackagesWithLockFile</span>&gt;true&lt;/<span class="kw">RestorePackagesWithLockFile</span>&gt;
+&lt;/<span class="kw">PropertyGroup</span>&gt;</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> restore --locked-mode   <span class="cmt"># اگر وابستگی‌ها با فایل قفل نخواند، خطا بده</span></pre>
+      </div>
+
+      <h3>هشدارهای امنیتی</h3>
+
+      <p>
+        <bdi>SDK</bdi> جدید هنگام <bdi>restore</bdi> بسته‌های آسیب‌پذیر شناخته‌شده را کنترل می‌کند و هشدارهایی مثل <code>NU1901</code> تا <code>NU1904</code> می‌دهد (بسته به شدت آسیب‌پذیری). این قابلیت به نام <bdi>NuGet Audit</bdi> شناخته می‌شود و پیش‌فرض فعال است. هشدارها را جدی بگیرید و بسته را به نسخه‌ی اصلاح‌شده ارتقا دهید.
+      </p>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          سه قاعده‌ی ساده: ۱) نسخه‌ها را ثابت کنید. ۲) در <bdi>Solution</bdi> چندپروژه‌ای از <bdi>Central Package Management</bdi> استفاده کنید. ۳) به‌طور منظم با <code>dotnet list package --outdated</code> و <code>--vulnerable</code> وضعیت بسته‌ها را بررسی کنید.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s18">
+      <div class="section-head">
+        <span class="section-num">18</span>
+        <h2 class="section-title">آشنایی با <bdi>Debugging</bdi></h2>
+      </div>
+
+      <p>
+        <bdi>Debugging</bdi> یعنی پیدا کردن و رفع اشکال (<bdi>Bug</bdi>) در برنامه. دیباگر ابزاری است که اجرای برنامه را در هر نقطه متوقف می‌کند تا ببینید دقیقاً چه اتفاقی افتاده است. به‌جای اینکه همه‌جا <code>Console.WriteLine</code> بگذارید و حدس بزنید، با دیباگر مقدار همه‌ی متغیرها را در لحظه می‌بینید و می‌توانید برنامه را قدم‌به‌قدم اجرا کنید.
+      </p>
+
+      <h3>شروع دیباگ</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>عمل</th><th><bdi>Visual Studio</bdi></th><th><bdi>VS Code</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>اجرا همراه دیباگر</td><td><bdi>F5</bdi></td><td><bdi>F5</bdi></td></tr>
+            <tr><td>اجرا بدون دیباگر</td><td><bdi>Ctrl+F5</bdi></td><td><bdi>Ctrl+F5</bdi></td></tr>
+            <tr><td>توقف دیباگ</td><td><bdi>Shift+F5</bdi></td><td><bdi>Shift+F5</bdi></td></tr>
+            <tr><td>راه‌اندازی مجدد</td><td><bdi>Ctrl+Shift+F5</bdi></td><td><bdi>Ctrl+Shift+F5</bdi></td></tr>
+            <tr><td>گذاشتن / برداشتن <bdi>Breakpoint</bdi></td><td><bdi>F9</bdi></td><td><bdi>F9</bdi></td></tr>
+            <tr><td><bdi>Step Over</bdi> (رد شدن از خط)</td><td><bdi>F10</bdi></td><td><bdi>F10</bdi></td></tr>
+            <tr><td><bdi>Step Into</bdi> (ورود به متد)</td><td><bdi>F11</bdi></td><td><bdi>F11</bdi></td></tr>
+            <tr><td><bdi>Step Out</bdi> (خروج از متد)</td><td><bdi>Shift+F11</bdi></td><td><bdi>Shift+F11</bdi></td></tr>
+            <tr><td>ادامه تا <bdi>Breakpoint</bdi> بعدی</td><td><bdi>F5</bdi></td><td><bdi>F5</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        برای مثال، این کد را در یک پروژه‌ی کنسول بگذارید تا با آن تمرین کنیم:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — Program.cs</span>
+        </div>
+        <pre><span class="kw">int</span> Sum(<span class="kw">int</span>[] numbers)
+{
+    <span class="kw">int</span> total = 0;
+    <span class="kw">foreach</span> (<span class="kw">int</span> n <span class="kw">in</span> numbers)
+    {
+        total += n;          <span class="cmt">// ← اینجا Breakpoint بگذارید</span>
+    }
+    <span class="kw">return</span> total;
+}
+
+<span class="kw">int</span>[] data = { 5, 10, 15, 20 };
+<span class="kw">int</span> result = Sum(data);
+<span class="cls">Console</span>.WriteLine(<span class="str">$&quot;Sum = {result}&quot;</span>);</pre>
+      </div>
+
+      <h3><bdi>Breakpoint</bdi></h3>
+
+      <p>
+        <bdi>Breakpoint</bdi> نقطه‌ای است که اجرای برنامه به محض رسیدن به آن متوقف می‌شود. روی نوار کنار شماره‌ی خط کلیک کنید (یا <code>F9</code>) تا یک دایره‌ی قرمز ظاهر شود. با <code>F5</code> برنامه را اجرا کنید؛ وقتی به آن خط برسد، با یک نوار زرد متوقف می‌شود. توجه کنید که خط متوقف‌شده هنوز اجرا نشده است.
+      </p>
+
+      <h3><bdi>Conditional Breakpoint</bdi></h3>
+
+      <p>
+        گاهی در یک حلقه با هزار تکرار، فقط می‌خواهید وقتی <code>n == 15</code> است متوقف شوید. روی دایره‌ی قرمز راست‌کلیک کنید و <bdi>Conditions</bdi> را بزنید. چند نوع شرط داریم:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>نوع</th><th>مثال</th><th>کاربرد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>Conditional Expression</bdi></td><td><code>n == 15</code></td><td>فقط وقتی عبارت درست است متوقف شود</td></tr>
+            <tr><td><bdi>Hit Count</bdi></td><td><code>= 100</code></td><td>فقط در صدمین بار رسیدن</td></tr>
+            <tr><td><bdi>Filter</bdi></td><td>نام نخ یا فرایند</td><td>در برنامه‌های چندنخی</td></tr>
+            <tr><td><bdi>Tracepoint</bdi> / <bdi>Logpoint</bdi></td><td><code>مقدار n = {n}</code></td><td>به‌جای توقف فقط یک پیام چاپ می‌کند و ادامه می‌دهد</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <bdi>Tracepoint</bdi> (در <bdi>VS Code</bdi> به نام <bdi>Logpoint</bdi>) جایگزین خوب برای افزودن <code>Console.WriteLine</code> است، چون لازم نیست کد را تغییر دهید و آن را در انتها پاک کنید.
+      </p>
+
+      <h3>پنجره‌های مهم</h3>
+
+      <ul>
+        <li><strong><bdi>Locals</bdi>:</strong> همه‌ی متغیرهای محلی تابع جاری را با مقدار فعلی نشان می‌دهد.</li>
+        <li><strong><bdi>Autos</bdi>:</strong> متغیرهایی که در خط جاری و خط قبلی استفاده شده‌اند (در <bdi>Visual Studio</bdi>).</li>
+        <li><strong><bdi>Watch</bdi>:</strong> هر عبارت دلخواه را اضافه می‌کنید تا در همه‌ی توقف‌ها مقدارش را ببینید؛ مثل <code>total + n</code> یا <code>numbers.Length</code>.</li>
+        <li><strong><bdi>Call Stack</bdi>:</strong> زنجیره‌ی فراخوانی‌ها تا خط جاری را نشان می‌دهد؛ یعنی «چه کسی چه کسی را صدا زده». با دوبار کلیک روی هر سطر به آن نقطه می‌روید.</li>
+        <li><strong><bdi>Immediate Window</bdi> / <bdi>Debug Console</bdi>:</strong> هنگام توقف، عبارت‌ها را اجرا می‌کنید یا مقدار متغیر را عوض می‌کنید. مثلاً <code>? total</code> یا <code>total = 0</code>.</li>
+        <li><strong><bdi>Breakpoints</bdi>:</strong> فهرست همه‌ی نقاط توقف برای فعال، غیرفعال یا حذف کردن.</li>
+      </ul>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          اگر ماوس را روی یک متغیر در حال توقف نگه دارید، مقدار آن را در یک نوار کوچک می‌بینید و می‌توانید داخل اشیا و آرایه‌ها را باز کنید. این سریع‌ترین راه برای بررسی مقدار است.
+        </p>
+      </div>
+
+      <h3><bdi>Exception Settings</bdi></h3>
+
+      <p>
+        هنگام ایجاد خطا (<bdi>Exception</bdi>) به‌طور پیش‌فرض دیباگر فقط زمانی متوقف می‌شود که خطا <strong>مدیریت نشده</strong> باشد. گاهی می‌خواهید همان لحظه‌ی پرتاب شدن خطا، حتی اگر در <code>try-catch</code> گرفته شود، متوقف شوید تا ببینید ریشه‌ی مشکل کجاست.
+      </p>
+
+      <ul>
+        <li>در <bdi>Visual Studio</bdi>: <bdi>Debug → Windows → Exception Settings</bdi> (یا <code>Ctrl+Alt+E</code>).</li>
+        <li>گزینه‌ی <bdi>Common Language Runtime Exceptions</bdi> را فعال کنید یا فقط یک نوع مشخص (مثل <code>NullReferenceException</code>) را انتخاب کنید.</li>
+        <li>در <bdi>VS Code</bdi>: از پنل <bdi>Breakpoints</bdi> گزینه‌های <bdi>Uncaught Exceptions</bdi> و <bdi>All Exceptions</bdi> را فعال کنید.</li>
+      </ul>
+
+      <h3>ابزارهای کدی کمکی</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">using</span> System.Diagnostics;
+
+Debug.WriteLine(<span class="str">&quot;فقط در Debug چاپ می‌شود&quot;</span>);
+Debug.Assert(total &gt;= 0, <span class="str">&quot;مجموع نباید منفی باشد&quot;</span>);
+
+<span class="kw">if</span> (Debugger.IsAttached)
+{
+    Debugger.Break();      <span class="cmt">// مثل یک Breakpoint در کد</span>
+}</pre>
+      </div>
+
+      <p>
+        کدهای مربوط به کلاس <code>Debug</code> فقط در پیکربندی <bdi>Debug</bdi> کامپایل می‌شوند و در <bdi>Release</bdi> هیچ اثری ندارند. (<code>Trace</code> در هر دو فعال است و در بخش ۱۴ بیشتر می‌خوانیم.)
+      </p>
+
+      <h3>الگوی کار با دیباگر</h3>
+
+      <ol class="flow">
+        <li>
+          <strong>تکرار مشکل</strong>
+          <span>ابتدا مطمئن شوید می‌توانید مشکل را به‌طور قابل تکرار ببینید.</span>
+        </li>
+        <li>
+          <strong>فرضیه</strong>
+          <span>فکر کنید کدام خط یا متغیر مقصر است.</span>
+        </li>
+        <li>
+          <strong><bdi>Breakpoint</bdi></strong>
+          <span>یک نقطه‌ی توقف قبل از جایی که مشکوک هستید بگذارید.</span>
+        </li>
+        <li>
+          <strong>بررسی</strong>
+          <span>مقدار متغیرها را در <bdi>Locals</bdi> و <bdi>Watch</bdi> بخوانید و با انتظار خودتان مقایسه کنید.</span>
+        </li>
+        <li>
+          <strong>قدم‌به‌قدم</strong>
+          <span>با <code>F10</code> و <code>F11</code> جلو بروید تا لحظه‌ای که مقدار اشتباه می‌شود.</span>
+        </li>
+        <li>
+          <strong>رفع و تأیید</strong>
+          <span>اصلاح کنید و دوباره اجرا کنید؛ بهتر است یک تست برای آن بنویسید.</span>
+        </li>
+      </ol>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          دیباگر مهم‌ترین ابزار برنامه‌نویس بعد از خود ویرایشگر است. مهارت در <bdi>Breakpoint</bdi>، <bdi>Watch</bdi> و <bdi>Call Stack</bdi> باعث می‌شود به‌جای ساعت‌ها حدس‌زدن، در چند دقیقه ریشه‌ی مشکل را پیدا کنید.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s19">
+      <div class="section-head">
+        <span class="section-num">19</span>
+        <h2 class="section-title">آشنایی مقدماتی با <bdi>Git</bdi> و <bdi>GitHub</bdi> (اختیاری)</h2>
+      </div>
+
+      <div class="callout note">
+        <span class="callout-label">اختیاری</span>
+        <p>
+          این مبحث برای شروع <bdi>C#</bdi> الزامی نیست، اما از همان ابتدا یاد گرفتن آن عادت خوبی است و کمک می‌کند کدهایتان را نگهداری کنید.
+        </p>
+      </div>
+
+      <p>
+        <bdi>Git</bdi> یک سیستم کنترل نسخه‌ی توزیع‌شده (<bdi>Version Control System</bdi>) است. تاریخچه‌ی تغییرات کد را ذخیره می‌کند تا بتوانید به هر نقطه‌ی قبلی برگردید، چند نفر هم‌زمان روی یک پروژه کار کنند و تغییرات را بدون خراب‌کردن کار هم ادغام کنند. <bdi>GitHub</bdi> یک سرویس آنلاین است که مخزن (<bdi>Repository</bdi>) <bdi>Git</bdi> را در اینترنت نگه می‌دارد و امکان همکاری، بررسی کد و انتشار را فراهم می‌کند. (همین جزوه هم در <bdi>GitHub</bdi> نگهداری می‌شود.)
+      </p>
+
+      <h3>مفاهیم پایه</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>مفهوم</th><th>توضیح</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>Repository</bdi> (مخزن)</td><td>پوشه‌ی پروژه به‌علاوه‌ی تاریخچه‌ی کامل تغییرات</td></tr>
+            <tr><td><bdi>Commit</bdi></td><td>یک عکس فوری از وضعیت پروژه با یک پیام توضیحی</td></tr>
+            <tr><td><bdi>Branch</bdi> (شاخه)</td><td>یک خط مستقل از تغییرات؛ برای کار روی قابلیت جدید بدون تأثیر روی کد اصلی</td></tr>
+            <tr><td><bdi>Merge</bdi></td><td>ادغام یک شاخه در شاخه‌ی دیگر</td></tr>
+            <tr><td><bdi>Remote</bdi></td><td>نسخه‌ی مخزن در سرور (مثل <bdi>GitHub</bdi>)</td></tr>
+            <tr><td><bdi>Clone</bdi></td><td>گرفتن نسخه‌ی کامل یک مخزن از راه دور</td></tr>
+            <tr><td><bdi>Push</bdi> / <bdi>Pull</bdi></td><td>ارسال تغییرات به سرور / دریافت تغییرات از سرور</td></tr>
+            <tr><td><bdi>Pull Request</bdi></td><td>درخواست ادغام یک شاخه در <bdi>GitHub</bdi> و بررسی توسط دیگران</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>نصب و تنظیم اولیه</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">git</span> --version
+
+<span class="kw">git</span> config --global user.name  <span class="str">"Your Name"</span>
+<span class="kw">git</span> config --global user.email <span class="str">"you@example.com"</span>
+<span class="kw">git</span> config --global init.defaultBranch main</pre>
+      </div>
+
+      <h3>چرخه‌ی کار روزانه</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="cmt"># ساخت پروژه و مخزن</span>
+<span class="kw">dotnet</span> new console -n HelloApp
+<span class="kw">cd</span> HelloApp
+<span class="kw">dotnet</span> new gitignore         <span class="cmt"># جلوگیری از ثبت bin و obj</span>
+<span class="kw">git</span> init
+
+<span class="cmt"># بررسی وضعیت</span>
+<span class="kw">git</span> status
+
+<span class="cmt"># ثبت تغییرات</span>
+<span class="kw">git</span> add .
+<span class="kw">git</span> commit -m <span class="str">"Create console project"</span>
+
+<span class="cmt"># مشاهده تاریخچه</span>
+<span class="kw">git</span> log --oneline
+
+<span class="cmt"># کار با شاخه</span>
+<span class="kw">git</span> switch -c feature/greeting
+<span class="cmt"># ... تغییر کد ...</span>
+<span class="kw">git</span> add .
+<span class="kw">git</span> commit -m <span class="str">"Add greeting message"</span>
+<span class="kw">git</span> switch main
+<span class="kw">git</span> merge feature/greeting
+
+<span class="cmt"># اتصال به GitHub و ارسال</span>
+<span class="kw">git</span> remote add origin https://github.com/USERNAME/HelloApp.git
+<span class="kw">git</span> push -u origin main
+
+<span class="cmt"># دریافت تغییرات</span>
+<span class="kw">git</span> pull</pre>
+      </div>
+
+      <ol class="flow">
+        <li>
+          <strong><bdi>Working Directory</bdi></strong>
+          <span>فایل‌هایی که ویرایش می‌کنید.</span>
+        </li>
+        <li>
+          <strong><bdi>Staging Area</bdi></strong>
+          <span>با <code>git add</code> مشخص می‌کنید کدام تغییرات وارد <bdi>commit</bdi> بعدی شوند.</span>
+        </li>
+        <li>
+          <strong><bdi>Local Repository</bdi></strong>
+          <span>با <code>git commit</code> در تاریخچه‌ی محلی ذخیره می‌شود.</span>
+        </li>
+        <li>
+          <strong><bdi>Remote Repository</bdi></strong>
+          <span>با <code>git push</code> به <bdi>GitHub</bdi> فرستاده می‌شود.</span>
+        </li>
+      </ol>
+
+      <h3>نکات خوب</h3>
+
+      <ul>
+        <li>پیام <bdi>commit</bdi> کوتاه و گویا باشد؛ مثلاً «<bdi>Fix division by zero</bdi>» نه «<bdi>changes</bdi>».</li>
+        <li>هر <bdi>commit</bdi> یک تغییر منطقی داشته باشد و زیاد بزرگ نشود.</li>
+        <li>پوشه‌های <code>bin</code>، <code>obj</code> و <code>.vs</code> را ثبت نکنید.</li>
+        <li>رمز عبور، کلید <bdi>API</bdi> و رشته‌ی اتصال پایگاه داده را هرگز در مخزن قرار ندهید؛ حتی در مخزن خصوصی. (بخش ۱۶ را ببینید.)</li>
+        <li>قبل از تغییرات بزرگ یک شاخه‌ی جدید بسازید تا شاخه‌ی اصلی همیشه سالم بماند.</li>
+        <li><bdi>Visual Studio</bdi> و <bdi>VS Code</bdi> هر دو رابط گرافیکی برای <bdi>Git</bdi> دارند؛ اما فهمیدن دستورها به شما در همه‌ی ابزارها کمک می‌کند.</li>
+      </ul>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          اگر فقط چهار دستور را یاد بگیرید، <code>git status</code>، <code>git add</code>، <code>git commit</code> و <code>git push</code> بیشتر نیازهای ابتدایی شما را پوشش می‌دهند. بقیه را به‌مرور یاد می‌گیرید.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s20">
+      <div class="section-head">
+        <span class="section-num">20</span>
+        <h2 class="section-title">قوانین نام‌گذاری و استانداردهای کدنویسی <bdi>C#</bdi></h2>
+      </div>
+
+      <p>
+        کدی که فقط کار کند کافی نیست؛ باید خوانا هم باشد. برنامه‌نویسان زمان بیشتری را صرف خواندن کد می‌کنند تا نوشتن آن. قراردادهای نام‌گذاری و قالب‌بندی استاندارد باعث می‌شوند هر برنامه‌نویس <bdi>C#</bdi> بتواند کد شما را بدون زحمت بفهمد. این قراردادها بر اساس راهنمای رسمی مایکروسافت (<bdi>.NET Coding Conventions</bdi> و <bdi>Framework Design Guidelines</bdi>) هستند.
+      </p>
+
+      <h3>سبک‌های نوشتاری</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>سبک</th><th>شکل</th><th>مثال</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>PascalCase</bdi></td><td>هر کلمه با حرف بزرگ</td><td><code>CustomerName</code>، <code>CalculateTotal</code></td></tr>
+            <tr><td><bdi>camelCase</bdi></td><td>اولین کلمه کوچک، بقیه بزرگ</td><td><code>customerName</code>، <code>totalPrice</code></td></tr>
+            <tr><td>_camelCase</td><td><bdi>camelCase</bdi> با خط زیر در ابتدا</td><td><code>_customerRepository</code></td></tr>
+            <tr><td><bdi>UPPER_CASE</bdi></td><td>همه بزرگ (در <bdi>C#</bdi> رایج نیست)</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>قوانین نام‌گذاری برای هر عنصر</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>عنصر</th><th>قاعده</th><th>مثال</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>کلاس، رکورد، <bdi>Struct</bdi></td><td><bdi>PascalCase</bdi>، اسم</td><td><code>Order</code>، <code>CustomerService</code></td></tr>
+            <tr><td><bdi>Interface</bdi></td><td><bdi>PascalCase</bdi> با پیشوند <code>I</code></td><td><code>IRepository</code>، <code>IDisposable</code></td></tr>
+            <tr><td><bdi>Enum</bdi></td><td><bdi>PascalCase</bdi>، اسم مفرد (برای <bdi>Flags</bdi> جمع)</td><td><code>OrderStatus</code></td></tr>
+            <tr><td>متد</td><td><bdi>PascalCase</bdi>، فعل</td><td><code>GetUser()</code>، <code>SaveChanges()</code></td></tr>
+            <tr><td>متد ناهمگام</td><td>پسوند <code>Async</code></td><td><code>LoadDataAsync()</code></td></tr>
+            <tr><td><bdi>Property</bdi></td><td><bdi>PascalCase</bdi>، اسم</td><td><code>FirstName</code>، <code>IsActive</code></td></tr>
+            <tr><td><bdi>Event</bdi></td><td><bdi>PascalCase</bdi>، فعل یا عبارت فعلی</td><td><code>Clicked</code>، <code>PropertyChanged</code></td></tr>
+            <tr><td>فیلد خصوصی</td><td><code>_camelCase</code></td><td><code>_logger</code></td></tr>
+            <tr><td>فیلد عمومی / ثابت</td><td><bdi>PascalCase</bdi></td><td><code>MaxRetryCount</code></td></tr>
+            <tr><td>پارامتر و متغیر محلی</td><td><bdi>camelCase</bdi></td><td><code>userId</code>، <code>index</code></td></tr>
+            <tr><td>پارامتر نوع (<bdi>Generic</bdi>)</td><td>پیشوند <code>T</code></td><td><code>TKey</code>، <code>TValue</code>، <code>T</code></td></tr>
+            <tr><td><bdi>Namespace</bdi></td><td><bdi>PascalCase</bdi>، سلسله‌مراتبی</td><td><code>Company.Product.Module</code></td></tr>
+            <tr><td>فایل</td><td>نام نوع اصلی داخل آن</td><td><code>OrderService.cs</code></td></tr>
+            <tr><td>پروژه</td><td>نام‌گذاری مشابه <bdi>namespace</bdi></td><td><code>MyApp.Core</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>مثال خوب و بد</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — بد</span>
+        </div>
+        <pre><span class="kw">class</span> order_service            <span class="cmt">// snake_case و نام کوچک</span>
+{
+    <span class="kw">public</span> <span class="kw">int</span> Cnt;            <span class="cmt">// اختصار نامفهوم</span>
+    <span class="kw">private</span> <span class="kw">string</span> Name;       <span class="cmt">// فیلد خصوصی بدون پیشوند</span>
+    <span class="kw">public</span> <span class="kw">bool</span> flag;          <span class="cmt">// نام مبهم</span>
+
+    <span class="kw">public</span> <span class="kw">void</span> process(<span class="kw">int</span> X) <span class="cmt">// متد با حرف کوچک</span>
+    {
+    }
+}</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — خوب</span>
+        </div>
+        <pre><span class="kw">class</span> OrderService
+{
+    <span class="kw">private</span> <span class="kw">readonly</span> ILogger _logger;
+    <span class="kw">private</span> <span class="kw">string</span> _customerName = <span class="str">&quot;&quot;</span>;
+
+    <span class="kw">public</span> <span class="kw">int</span> ItemCount { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public</span> <span class="kw">bool</span> IsPaid { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    <span class="kw">public</span> OrderService(ILogger logger) =&gt; _logger = logger;
+
+    <span class="kw">public</span> <span class="kw">void</span> Process(<span class="kw">int</span> orderId)
+    {
+    }
+}</pre>
+      </div>
+
+      <h3>اصول انتخاب نام</h3>
+
+      <ul>
+        <li><strong>نام را معنادار انتخاب کنید:</strong> <code>elapsedDays</code> بهتر از <code>d</code> است.</li>
+        <li><strong>برای <bdi>bool</bdi> از پیشوند <code>Is</code>، <code>Has</code>، <code>Can</code> استفاده کنید:</strong> <code>IsValid</code>، <code>HasItems</code>.</li>
+        <li><strong>مجموعه‌ها را جمع بنویسید:</strong> <code>users</code>، <code>orders</code>.</li>
+        <li><strong>از اختصارهای مبهم دوری کنید:</strong> <code>customerAddress</code> نه <code>custAddr</code>. فقط اختصارهای شناخته‌شده مثل <code>Id</code> و <code>Url</code> رواست.</li>
+        <li><strong>نام مجارستانی (<bdi>Hungarian Notation</bdi>) نگذارید:</strong> <code>strName</code> یا <code>intCount</code> منسوخ است.</li>
+        <li><strong>نام را به زبان انگلیسی بنویسید</strong> و از «فینگلیش» پرهیز کنید: <code>Mablagh</code> بد است و <code>Amount</code> خوب.</li>
+        <li><strong>متد را با فعل شروع کنید و کار آن را نشان دهد:</strong> <code>CalculateTax</code> نه <code>Tax</code>.</li>
+      </ul>
+
+      <h3>قالب‌بندی (<bdi>Formatting</bdi>)</h3>
+
+      <ul>
+        <li>تورفتگی با <strong>چهار فاصله</strong> (<bdi>Space</bdi>) و نه <bdi>Tab</bdi>.</li>
+        <li>سبک آکولاد <strong><bdi>Allman</bdi></strong>: آکولاد باز در خط جدید.</li>
+        <li>هر دستور در یک خط و هر اعلان متغیر در یک خط.</li>
+        <li>خط خالی بین متدها و بخش‌های منطقی.</li>
+        <li>طول خط معقول (تا حدود ۱۲۰ نویسه).</li>
+        <li>در بدنه‌ی <code>if</code> و <code>for</code> حتی برای یک دستور هم آکولاد بگذارید (برای جلوگیری از خطا).</li>
+        <li><code>using</code>ها در بالای فایل، با ترتیب: <code>System</code>، سپس بقیه به ترتیب الفبا.</li>
+        <li>یک کلاس در هر فایل و نام فایل برابر نام کلاس.</li>
+      </ul>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">if</span> (order.IsPaid)
+{
+    Ship(order);
+}
+<span class="kw">else</span>
+{
+    NotifyCustomer(order);
+}</pre>
+      </div>
+
+      <h3>استفاده از <bdi>var</bdi></h3>
+
+      <p>
+        قاعده‌ی کلی: وقتی نوع از سمت راست انتساب واضح است از <code>var</code> استفاده کنید؛ وقتی نوع واضح نیست نوع صریح بنویسید.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">var</span> name = <span class="str">&quot;Ali&quot;</span>;                    <span class="cmt">// واضح: string</span>
+<span class="kw">var</span> list = <span class="kw">new</span> <span class="cls">List</span>&lt;<span class="kw">int</span>&gt;();         <span class="cmt">// واضح: List&lt;int&gt;</span>
+<span class="kw">var</span> customer = <span class="kw">new</span> <span class="cls">Customer</span>();      <span class="cmt">// واضح</span>
+
+<span class="kw">int</span> count = GetCount();             <span class="cmt">// نوع از نام متد معلوم نیست؛ صریح بهتر است</span>
+<span class="kw">decimal</span> price = 10.5m;              <span class="cmt">// برای نوع‌های عددی صریح بنویسید</span></pre>
+      </div>
+
+      <h3>نظرها (<bdi>Comments</bdi>)</h3>
+
+      <ul>
+        <li>نظر باید «چرا» را توضیح دهد نه «چه»: کد خودش می‌گوید چه کار می‌کند.</li>
+        <li>برای <bdi>API</bdi> عمومی از نظر <bdi>XML Documentation</bdi> با <code>///</code> استفاده کنید.</li>
+        <li>کد کامنت‌شده را در مخزن نگه ندارید؛ تاریخچه‌ی <bdi>Git</bdi> آن را حفظ می‌کند.</li>
+      </ul>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="cmt">/// &lt;summary&gt;</span>
+<span class="cmt">/// مالیات را بر اساس نرخ داده‌شده محاسبه می‌کند.</span>
+<span class="cmt">/// &lt;/summary&gt;</span>
+<span class="cmt">/// &lt;param name=&quot;amount&quot;&gt;مبلغ پایه&lt;/param&gt;</span>
+<span class="cmt">/// &lt;param name=&quot;rate&quot;&gt;نرخ مالیات (مثلاً 0.09)&lt;/param&gt;</span>
+<span class="cmt">/// &lt;returns&gt;مبلغ مالیات&lt;/returns&gt;</span>
+<span class="kw">public</span> <span class="kw">decimal</span> CalculateTax(<span class="kw">decimal</span> amount, <span class="kw">decimal</span> rate) =&gt; amount * rate;</pre>
+      </div>
+
+      <h3>ابزارهای کمکی</h3>
+
+      <ul>
+        <li><strong><bdi>.editorconfig</bdi>:</strong> قوانین استایل را در پروژه ثبت می‌کند و هر ویرایشگری آن را اعمال می‌کند. با <code>dotnet new editorconfig</code> نمونه‌ی آماده می‌گیرید.</li>
+        <li><strong><bdi>dotnet format</bdi>:</strong> کد را طبق قوانین اصلاح می‌کند.</li>
+        <li><strong><bdi>Roslyn Analyzers</bdi>:</strong> هنگام نوشتن، مخالفت با قوانین را هشدار می‌دهند. (بخش ۱۲)</li>
+      </ul>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          سازگاری مهم‌تر از سلیقه است. اگر پروژه‌ای قوانین خاصی دارد، از همان پیروی کنید. اگر قانونی ندارد، از قراردادهای مایکروسافت که در اینجا گفتیم استفاده کنید تا کدتان برای همه آشنا باشد.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s21">
+      <div class="section-head">
+        <span class="section-num">21</span>
+        <h2 class="section-title"><bdi>Namespace</bdi> و <bdi>using</bdi></h2>
+      </div>
+
+      <p>
+        <bdi>Namespace</bdi> (فضای نام) راهی برای <strong>گروه‌بندی و نام‌گذاری</strong> نوع‌هاست. مثل پوشه‌بندی روی دیسک، که اجازه می‌دهد دو فایل هم‌نام در پوشه‌های مختلف وجود داشته باشند. بدون <bdi>Namespace</bdi>، اگر دو کتابخانه هر دو کلاسی به نام <code>Logger</code> داشته باشند، با هم تداخل می‌کنند.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">namespace</span> MyCompany.Shop.Orders
+{
+    <span class="kw">public</span> <span class="kw">class</span> <span class="cls">Order</span>
+    {
+    }
+}</pre>
+      </div>
+
+      <p>
+        نام کامل (<bdi>Fully Qualified Name</bdi>) این کلاس <code>MyCompany.Shop.Orders.Order</code> است. می‌توانید همیشه با همین نام کامل از آن استفاده کنید:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">var</span> order = <span class="kw">new</span> MyCompany.Shop.Orders.<span class="cls">Order</span>();</pre>
+      </div>
+
+      <p>
+        اما نوشتن نام کامل خسته‌کننده است. راه‌حل، دستور <code>using</code> است.
+      </p>
+
+      <h3>دستور <bdi>using</bdi> (<bdi>Using Directive</bdi>)</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">using</span> System;
+<span class="kw">using</span> System.Collections.Generic;
+<span class="kw">using</span> MyCompany.Shop.Orders;
+
+<span class="kw">var</span> order = <span class="kw">new</span> <span class="cls">Order</span>();                       <span class="cmt">// به‌جای نام کامل</span>
+<span class="kw">var</span> items = <span class="kw">new</span> <span class="cls">List</span>&lt;<span class="kw">string</span>&gt;();</pre>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-label">اشتباه رایج</span>
+        <p>
+          <code>using</code> به‌عنوان دستور وارد کردن فضای نام (بالای فایل)، با <code>using</code> به‌عنوان مدیریت منابع (<code>using (var f = ...)</code>) فرق دارد. دومی را در بخش ۴ (مدیریت منابع و <bdi>IDisposable</bdi>) می‌خوانیم.
+        </p>
+      </div>
+
+      <h3>انواع <bdi>using</bdi></h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>نوع</th><th>نوشتار</th><th>کاربرد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>عادی</td><td><code>using System.Text;</code></td><td>همه‌ی نوع‌های آن فضای نام در دسترس می‌شوند</td></tr>
+            <tr><td><bdi>Static</bdi></td><td><code>using static System.Math;</code></td><td>عضوهای <code>static</code> بدون نام کلاس: <code>Sqrt(9)</code></td></tr>
+            <tr><td><bdi>Alias</bdi></td><td><code>using Json = System.Text.Json.JsonSerializer;</code></td><td>نام مستعار برای رفع تداخل یا کوتاه‌کردن</td></tr>
+            <tr><td><bdi>Global</bdi></td><td><code>global using System.Linq;</code></td><td>برای کل پروژه (مبحث ۲۲)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">using</span> <span class="kw">static</span> System.<span class="cls">Math</span>;
+<span class="kw">using</span> Timer = System.Timers.Timer;            <span class="cmt">// alias برای رفع تداخل</span>
+<span class="kw">using</span> Point = (<span class="kw">int</span> X, <span class="kw">int</span> Y);                 <span class="cmt">// alias برای هر نوع (C# 12)</span>
+
+<span class="cls">Console</span>.WriteLine(Sqrt(16));                  <span class="cmt">// 4</span>
+<span class="cls">Console</span>.WriteLine(PI);                        <span class="cmt">// 3.14159...</span>
+
+<span class="kw">var</span> timer = <span class="kw">new</span> Timer(1000);
+Point p = (3, 4);</pre>
+      </div>
+
+      <h3>فضای نام‌های تو در تو</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">namespace</span> Company
+{
+    <span class="kw">namespace</span> <span class="cls">Product</span>                    <span class="cmt">// معادل Company.Product</span>
+    {
+        <span class="kw">class</span> A { }
+    }
+}
+
+<span class="kw">namespace</span> Company.<span class="cls">Product</span>.Services       <span class="cmt">// شکل رایج و خواناتر</span>
+{
+    <span class="kw">class</span> B { }
+}</pre>
+      </div>
+
+      <h3>تداخل نام‌ها و <bdi>global</bdi>::</h3>
+
+      <p>
+        اگر در یک فایل دو فضای نام کلاس هم‌نام داشته باشند، کامپایلر نمی‌داند کدام را می‌خواهید و خطای <code>CS0104</code> (<bdi>ambiguous reference</bdi>) می‌دهد. با نام کامل یا <code>alias</code> حلش کنید. اگر نام یک فضای نام با نام یک نوع تداخل کرد، از <code>global::</code> برای شروع از ریشه استفاده کنید:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">var</span> s = <span class="kw">new</span> <span class="kw">global</span>::System.Text.<span class="cls">StringBuilder</span>();</pre>
+      </div>
+
+      <h3>قواعد نام‌گذاری <bdi>Namespace</bdi></h3>
+
+      <ul>
+        <li>ساختار معمول: <code>شرکت.محصول.ماژول</code> مثل <code>Contoso.Shop.Orders</code>.</li>
+        <li>بهتر است ساختار پوشه‌ها با ساختار فضای نام یکی باشد: فایلی در <code>Orders/Order.cs</code> در <code>MyApp.Orders</code> قرار گیرد.</li>
+        <li>نام <bdi>Namespace</bdi> را با <code>PascalCase</code> بنویسید.</li>
+        <li>از نام‌هایی که با <code>System</code> و <code>Microsoft</code> شروع می‌شوند برای کد خودتان استفاده نکنید.</li>
+      </ul>
+
+      <h3><bdi>Implicit Usings</bdi></h3>
+
+      <p>
+        وقتی در <code>.csproj</code> گزینه‌ی <code>&lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;</code> فعال باشد (پیش‌فرض قالب‌های جدید)، <bdi>SDK</bdi> برای شما چند <code>global using</code> پرکاربرد را خودکار اضافه می‌کند. برای <code>Microsoft.NET.Sdk</code> این‌ها هستند:
+      </p>
+
+      <ul>
+        <li><code>System</code></li>
+        <li><code>System.Collections.Generic</code></li>
+        <li><code>System.IO</code></li>
+        <li><code>System.Linq</code></li>
+        <li><code>System.Net.Http</code></li>
+        <li><code>System.Threading</code></li>
+        <li><code>System.Threading.Tasks</code></li>
+      </ul>
+
+      <p>
+        به همین دلیل در پروژه‌ی کنسول بدون <code>using System;</code> هم <code>Console.WriteLine</code> کار می‌کند. فایل‌های تولیدشده را می‌توانید در <code>obj/Debug/net10.0/</code> با نام <code>*.GlobalUsings.g.cs</code> ببینید.
+      </p>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          <bdi>Namespace</bdi> فقط برای سازمان‌دهی نام‌هاست و روی اجرای برنامه اثری ندارد. <code>using</code> هم فقط یک میان‌بر نوشتاری است و کد را کند یا سنگین نمی‌کند.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s22">
+      <div class="section-head">
+        <span class="section-num">22</span>
+        <h2 class="section-title"><bdi>File-scoped Namespace</bdi> و <bdi>Global Using</bdi></h2>
+      </div>
+
+      <h3><bdi>File-scoped Namespace</bdi> (از <bdi>C# 10</bdi>)</h3>
+
+      <p>
+        در شکل قدیمی، <bdi>Namespace</bdi> با یک آکولاد باز و بسته کل فایل را در بر می‌گرفت و به همه‌ی کدها یک سطح تورفتگی اضافه می‌کرد. در <bdi>C# 10</bdi> شکل کوتاه‌تری آمد که با یک نقطه‌ویرگول اعلام می‌شود:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — شکل قدیمی (Block-scoped)</span>
+        </div>
+        <pre><span class="kw">namespace</span> MyApp.Orders
+{
+    <span class="kw">public</span> <span class="kw">class</span> <span class="cls">Order</span>
+    {
+        <span class="kw">public</span> <span class="kw">int</span> Id { <span class="kw">get</span>; <span class="kw">set</span>; }
+    }
+}</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — شکل جدید (File-scoped)</span>
+        </div>
+        <pre><span class="kw">namespace</span> MyApp.Orders;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">Order</span>
+{
+    <span class="kw">public</span> <span class="kw">int</span> Id { <span class="kw">get</span>; <span class="kw">set</span>; }
+}</pre>
+      </div>
+
+      <p>
+        هر دو معادل‌اند. در شکل جدید همه‌ی نوع‌های آن فایل در همان <bdi>Namespace</bdi> قرار می‌گیرند.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ویژگی</th><th><bdi>File-scoped</bdi></th><th><bdi>Block-scoped</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>تورفتگی کد</td><td>یک سطح کمتر</td><td>یک سطح بیشتر</td></tr>
+            <tr><td>تعداد <bdi>Namespace</bdi> در یک فایل</td><td>فقط یکی</td><td>چندتا</td></tr>
+            <tr><td>محل اعلام</td><td>قبل از اعلان نوع‌ها (بعد از <code>using</code>ها)</td><td>هر جایی</td></tr>
+            <tr><td>ترکیب با شکل دیگر در یک فایل</td><td>ممکن نیست</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          امروزه شکل <bdi>File-scoped</bdi> را در پروژه‌های جدید ترجیح می‌دهند. اگر یک فایل واقعاً به چند <bdi>Namespace</bdi> نیاز دارد (که نادر است)، شکل با آکولاد را استفاده کنید. با کمک <bdi>IDE</bdi> می‌توانید کد قدیمی را هم به شکل جدید تبدیل کنید یا در <code>.editorconfig</code> قانون <code>csharp_style_namespace_declarations = file_scoped</code> را بگذارید.
+        </p>
+      </div>
+
+      <h3><bdi>Global Using</bdi> (از <bdi>C# 10</bdi>)</h3>
+
+      <p>
+        در پروژه‌های بزرگ، تقریباً در هر فایل همان چند <code>using</code> تکرار می‌شود. با <code>global using</code> یک بار آن را اعلام می‌کنید و برای <strong>همه‌ی فایل‌های پروژه</strong> اعمال می‌شود.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C# — GlobalUsings.cs</span>
+        </div>
+        <pre><span class="kw">global</span> <span class="kw">using</span> System.Text;
+<span class="kw">global</span> <span class="kw">using</span> System.Text.Json;
+<span class="kw">global</span> <span class="kw">using</span> <span class="kw">static</span> System.<span class="cls">Math</span>;
+<span class="kw">global</span> <span class="kw">using</span> Json = System.Text.Json.JsonSerializer;</pre>
+      </div>
+
+      <ul>
+        <li>عبارت <code>global using</code> باید قبل از هر <code>using</code> معمولی و قبل از اعلان نوع‌ها بیاید.</li>
+        <li>هر نوع <code>using</code> را می‌توانید سراسری کنید: عادی، <code>static</code> و <bdi>alias</bdi>.</li>
+        <li>معمولاً همه‌ی آنها را در یک فایل جدا (مثل <code>GlobalUsings.cs</code>) نگه می‌دارند.</li>
+      </ul>
+
+      <h3>تعریف <bdi>Global Using</bdi> در <bdi>csproj</bdi></h3>
+
+      <p>
+        راه دیگر این است که به‌جای فایل کد، از خود <code>.csproj</code> استفاده کنید. <bdi>SDK</bdi> برایش یک فایل کد خودکار می‌سازد:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">ItemGroup</span>&gt;
+  &lt;<span class="kw">Using</span> Include=<span class="str">"System.Text"</span> /&gt;
+  &lt;<span class="kw">Using</span> Include=<span class="str">"System.Text.Json"</span> /&gt;
+  &lt;<span class="kw">Using</span> Include=<span class="str">"System.Math"</span> Static=<span class="str">"true"</span> /&gt;
+  &lt;<span class="kw">Using</span> Include=<span class="str">"System.Text.Json.JsonSerializer"</span> Alias=<span class="str">"Json"</span> /&gt;
+  &lt;<span class="kw">Using</span> Remove=<span class="str">"System.Net.Http"</span> /&gt;        <span class="cmt">&lt;!-- حذف یکی از Implicit Usingها --&gt;</span>
+&lt;/<span class="kw">ItemGroup</span>&gt;</pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>راه</th><th>مزیت</th><th>عیب</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>فایل <code>GlobalUsings.cs</code></td><td>کنار کد، قابل جست‌وجو و آشنا برای برنامه‌نویس</td><td>باید فایل جدا نگه داشت</td></tr>
+            <tr><td>در <code>.csproj</code></td><td>تنظیم مرکزی، قابل اشتراک با <code>Directory.Build.props</code></td><td>کمتر دیده می‌شود</td></tr>
+            <tr><td><code>ImplicitUsings</code></td><td>کاملاً خودکار</td><td>محدود به فهرست مشخص <bdi>SDK</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>نکات مهم</h3>
+
+      <ul>
+        <li><strong>خوانایی:</strong> وقتی <code>using</code>ها پنهان‌اند، ممکن است ندانید یک نوع از کجا آمده است. با <bdi>Go to Definition</bdi> در <bdi>IDE</bdi> می‌توانید ببینید.</li>
+        <li><strong>تداخل:</strong> اگر دو <code>global using</code> نوع هم‌نام وارد کنند، خطا می‌گیرید و باید <bdi>alias</bdi> بدهید.</li>
+        <li><strong>فقط برای پروژه‌ی جاری:</strong> <code>global using</code> به پروژه‌های دیگر منتقل نمی‌شود.</li>
+        <li><strong>در کتابخانه‌ها:</strong> بهتر است محدود باشد تا کد برای خوانندگان قابل‌فهم بماند.</li>
+        <li><strong>غیرفعال کردن:</strong> اگر <code>ImplicitUsings</code> را <code>disable</code> کنید، باید <code>using</code>ها را خودتان بنویسید.</li>
+      </ul>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          این دو قابلیت فقط ظاهر کد را ساده می‌کنند. <bdi>File-scoped Namespace</bdi> تورفتگی اضافی را برمی‌دارد و <bdi>Global Using</bdi> تکرار <code>using</code>ها را. هیچ‌کدام رفتار برنامه را عوض نمی‌کنند.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s23">
+      <div class="section-head">
+        <span class="section-num">23</span>
+        <h2 class="section-title">آشنایی با <bdi>IL</bdi>، <bdi>CLR</bdi>، <bdi>JIT</bdi> و <bdi>AOT</bdi></h2>
+      </div>
+
+      <p>
+        در مبحث ۴ دیدیم کد <bdi>C#</bdi> به <bdi>IL</bdi> ترجمه می‌شود و <bdi>CLR</bdi> آن را اجرا می‌کند. اینجا با جزئیات بیشتری ببینیم این فرآیند چه مراحلی دارد و گزینه‌ی <bdi>AOT</bdi> چه تفاوتی ایجاد می‌کند.
+      </p>
+
+      <h3><bdi>IL</bdi> (<bdi>Intermediate Language</bdi>)</h3>
+
+      <p>
+        <bdi>IL</bdi> (که قبلاً <bdi>MSIL</bdi> و <bdi>CIL</bdi> هم نامیده می‌شد) یک زبان میانی و مستقل از پردازنده است. به آن مثل یک «زبان اسمبلی مجازی» نگاه کنید. دلیل وجودش این است که یک برنامه را یک بار کامپایل کنیم و روی هر معماری (<bdi>x64</bdi>، <bdi>ARM</bdi> و غیره) اجرا کنیم. این متد ساده را در نظر بگیرید:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">public</span> <span class="kw">static</span> <span class="kw">int</span> Add(<span class="kw">int</span> a, <span class="kw">int</span> b)
+{
+    <span class="kw">return</span> a + b;
+}</pre>
+      </div>
+
+      <p>
+        کامپایلر آن را به این <bdi>IL</bdi> تبدیل می‌کند (با ابزارهایی مثل <bdi>ILSpy</bdi> یا <bdi>ildasm</bdi> قابل مشاهده است):
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">IL</span>
+        </div>
+        <pre>.method public static hidebysig int32 Add(int32 a, int32 b) cil managed
+{
+    .maxstack 2
+    ldarg.0      // پارامتر a را روی پشته بگذار
+    ldarg.1      // پارامتر b را روی پشته بگذار
+    add          // دو مقدار بالای پشته را جمع کن
+    ret          // مقدار بالای پشته را برگردان
+}</pre>
+      </div>
+
+      <p>
+        <bdi>IL</bdi> بر پایه‌ی یک «ماشین پشته‌ای» کار می‌کند. در همان فایل <code>.dll</code> علاوه بر <bdi>IL</bdi>، <strong>متادیتا</strong> (فهرست نوع‌ها و متدها و امضاهای آنها) هم ذخیره می‌شود.
+      </p>
+
+      <div class="callout note">
+        <span class="callout-label">یک نکته</span>
+        <p>
+          چون <bdi>IL</bdi> و متادیتا در <code>.dll</code> هستند، ابزارهایی مثل <bdi>ILSpy</bdi> و <bdi>dotPeek</bdi> می‌توانند کد <bdi>C#</bdi> را تقریباً دقیق از روی <code>.dll</code> بازسازی کنند. برای همین انتشار کدِ حساس بدون <bdi>Obfuscation</bdi> امن نیست.
+        </p>
+      </div>
+
+      <h3><bdi>CLR</bdi> (<bdi>Common Language Runtime</bdi>)</h3>
+
+      <p>
+        <bdi>CLR</bdi> مجموعه‌ای از سرویس‌های اجراست:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>سرویس</th><th>کار</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>Assembly Loader</bdi></td><td>بارگذاری <code>.dll</code> و پیدا کردن وابستگی‌ها</td></tr>
+            <tr><td><bdi>JIT Compiler</bdi></td><td>ترجمه‌ی <bdi>IL</bdi> به کد ماشین</td></tr>
+            <tr><td><bdi>Garbage Collector</bdi></td><td>آزادسازی خودکار حافظه‌ی استفاده‌نشده</td></tr>
+            <tr><td><bdi>Type Safety</bdi></td><td>بررسی سازگاری انواع در زمان اجرا (مثلاً هنگام <bdi>Cast</bdi>)</td></tr>
+            <tr><td><bdi>Exception Handling</bdi></td><td>مدیریت یکپارچه‌ی استثناها</td></tr>
+            <tr><td><bdi>Threading</bdi></td><td>مدیریت نخ‌ها و <bdi>ThreadPool</bdi></td></tr>
+            <tr><td><bdi>Interop</bdi></td><td>ارتباط با کدهای بومی (<bdi>P/Invoke</bdi>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><bdi>JIT</bdi> (<bdi>Just-In-Time Compilation</bdi>)</h3>
+
+      <p>
+        <bdi>JIT</bdi> یعنی هر متد درست در لحظه‌ای که برای اولین بار صدا زده می‌شود به کد ماشین ترجمه می‌شود (نه یک‌جا در ابتدا). کد ماشین تولیدشده در حافظه ذخیره می‌شود و در دفعات بعد دوباره ترجمه نمی‌شود.
+      </p>
+
+      <ol class="flow">
+        <li>
+          <strong><bdi>Tier-0</bdi> (سریع)</strong>
+          <span>متد برای اولین بار با کمترین بهینه‌سازی و سرعت ساخت بالا کامپایل می‌شود تا برنامه زود شروع شود.</span>
+        </li>
+        <li>
+          <strong>شمارش فراخوانی</strong>
+          <span>اگر متد زیاد صدا زده شود (حدود ۳۰ بار) به‌عنوان «داغ» (<bdi>Hot</bdi>) شناخته می‌شود.</span>
+        </li>
+        <li>
+          <strong><bdi>Tier-1</bdi> (بهینه)</strong>
+          <span>متد داغ با بهینه‌سازی کامل و بر اساس آمار اجرا (<bdi>Dynamic PGO</bdi>) دوباره کامپایل می‌شود.</span>
+        </li>
+        <li>
+          <strong><bdi>OSR</bdi></strong>
+          <span>اگر حلقه‌ای بسیار طولانی در متد <bdi>Tier-0</bdi> در حال اجراست، <bdi>On-Stack Replacement</bdi> وسط اجرا آن را به نسخه‌ی بهینه می‌برد.</span>
+        </li>
+      </ol>
+
+      <p>
+        مزیت <bdi>JIT</bdi> این است که می‌تواند از اطلاعات همین پردازنده‌ی خاص (مثل دستورهای برداری جدید) و رفتار واقعی برنامه برای بهینه‌سازی استفاده کند. عیبش هزینه‌ی شروع (<bdi>Startup</bdi>) و مصرف حافظه‌ی بیشتر است.
+      </p>
+
+      <h3><bdi>AOT</bdi> (<bdi>Ahead-Of-Time Compilation</bdi>)</h3>
+
+      <p>
+        در <bdi>AOT</bdi> ترجمه به کد ماشین <strong>قبل از اجرا</strong> (هنگام انتشار) انجام می‌شود. در دات‌نت دو شکل دارد:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th><bdi>JIT</bdi> (پیش‌فرض)</th><th><bdi>ReadyToRun</bdi> (<bdi>R2R</bdi>)</th><th><bdi>Native AOT</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>زمان تولید کد ماشین</td><td>هنگام اجرا</td><td>هنگام انتشار (اولیه) + <bdi>JIT</bdi> برای بهینه‌سازی</td><td>هنگام انتشار (کامل)</td></tr>
+            <tr><td>نیاز به <bdi>Runtime</bdi> روی ماشین</td><td>بله</td><td>بله</td><td>خیر</td></tr>
+            <tr><td>سرعت شروع</td><td>متوسط</td><td>خوب</td><td>بسیار خوب</td></tr>
+            <tr><td>حجم فایل</td><td>کم</td><td>بیشتر</td><td>متوسط تا کم (با <bdi>Trimming</bdi>)</td></tr>
+            <tr><td>مصرف حافظه</td><td>بیشتر</td><td>متوسط</td><td>کمتر</td></tr>
+            <tr><td>بیشینه‌ی سرعت پایدار</td><td>عالی</td><td>عالی</td><td>کمی کمتر (بدون <bdi>Dynamic PGO</bdi>)</td></tr>
+            <tr><td>محدودیت‌ها</td><td>ندارد</td><td>ندارد</td><td>دارد (پایین را ببینید)</td></tr>
+            <tr><td>فعال‌سازی</td><td>پیش‌فرض</td><td><code>PublishReadyToRun</code></td><td><code>PublishAot</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">PropertyGroup</span>&gt;
+  &lt;<span class="kw">PublishAot</span>&gt;true&lt;/<span class="kw">PublishAot</span>&gt;
+&lt;/<span class="kw">PropertyGroup</span>&gt;</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> publish -c Release -r win-x64</pre>
+      </div>
+
+      <h4>محدودیت‌های <bdi>Native AOT</bdi></h4>
+
+      <ul>
+        <li><strong>بدون <bdi>Reflection</bdi> پویا:</strong> کدی که در زمان اجرا نوع‌ها را پیدا و می‌سازد (مثل بعضی کتابخانه‌های <bdi>Serialization</bdi>) ممکن است کار نکند. باید از <bdi>Source Generators</bdi> استفاده کرد (مثل <bdi>JSON Source Generation</bdi>).</li>
+        <li><strong>بدون بارگذاری پویای <bdi>Assembly</bdi>:</strong> <code>Assembly.LoadFrom</code> و افزونه‌ها کار نمی‌کنند.</li>
+        <li><strong>بدون تولید کد پویا:</strong> مثل <code>System.Reflection.Emit</code> و بعضی استفاده‌های <bdi>Expression Trees</bdi>.</li>
+        <li><strong>مخصوص یک پلتفرم:</strong> برای هر <bdi>RID</bdi> باید جدا منتشر کنید و روی همان سیستم (یا با ابزار مناسب) ساخته شود.</li>
+        <li>همه‌ی کتابخانه‌ها <bdi>AOT-compatible</bdi> نیستند. بررسی با <code>&lt;IsAotCompatible&gt;true&lt;/IsAotCompatible&gt;</code> هشدارهای مرتبط را نشان می‌دهد.</li>
+      </ul>
+
+      <div class="callout warn">
+        <span class="callout-label">توصیه</span>
+        <p>
+          <bdi>Native AOT</bdi> برای ابزارهای خط فرمان، توابع <bdi>Serverless</bdi> و کانتینرهای کوچک عالی است. برای برنامه‌های پیچیده با <bdi>Reflection</bdi> زیاد، معمولاً همان <bdi>JIT</bdi> پیش‌فرض یا <bdi>ReadyToRun</bdi> بهتر است. هر دو را اندازه‌گیری کنید.
+        </p>
+      </div>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          مسیر کلی: <bdi>C#</bdi> → <bdi>IL + Metadata</bdi> → <bdi>JIT</bdi> (یا <bdi>AOT</bdi>) → کد ماشین. <bdi>CLR</bdi> در طول اجرا حافظه و ایمنی را هم مدیریت می‌کند. انتخاب بین <bdi>JIT</bdi> و <bdi>AOT</bdi> یک معامله‌ی بین سرعت شروع، حجم و انعطاف است.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section fade-in" id="s24">
+      <div class="section-head">
+        <span class="section-num">24</span>
+        <h2 class="section-title">آشنایی با <bdi>Trimming</bdi> و <bdi>Single-file Publishing</bdi></h2>
+      </div>
+
+      <p>
+        وقتی برنامه را منتشر می‌کنیم (<code>dotnet publish</code>)، چند گزینه برای کوچک‌تر و ساده‌تر کردن خروجی داریم. در این مبحث سه موضوع را می‌بینیم: <bdi>Self-contained</bdi>، <bdi>Trimming</bdi> و <bdi>Single-file</bdi>.
+      </p>
+
+      <h3>مدل‌های انتشار</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th><bdi>Framework-dependent</bdi></th><th><bdi>Self-contained</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>Runtime</bdi></td><td>باید روی ماشین مقصد نصب باشد</td><td>همراه برنامه بسته‌بندی می‌شود</td></tr>
+            <tr><td>حجم خروجی</td><td>کم (چند صد کیلوبایت)</td><td>زیاد (ده‌ها مگابایت)</td></tr>
+            <tr><td>سازگاری</td><td>روی هر سیستم با <bdi>Runtime</bdi> مناسب</td><td>مخصوص یک <bdi>RID</bdi></td></tr>
+            <tr><td>به‌روزرسانی امنیتی <bdi>Runtime</bdi></td><td>با به‌روزرسانی سیستم</td><td>باید برنامه را دوباره منتشر کنید</td></tr>
+            <tr><td>دستور</td><td><code>dotnet publish -c Release</code></td><td><code>dotnet publish -c Release -r win-x64 --self-contained</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><bdi>Trimming</bdi> (هرس کردن)</h3>
+
+      <p>
+        کتابخانه‌ی استاندارد بزرگ است و برنامه‌ی شما معمولاً فقط بخش کوچکی از آن را استفاده می‌کند. <bdi>Trimming</bdi> با تحلیل کد، بخش‌های استفاده‌نشده را از خروجی حذف می‌کند و حجم را کاهش می‌دهد. نیازمند <bdi>Self-contained</bdi> است.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">PropertyGroup</span>&gt;
+  &lt;<span class="kw">PublishTrimmed</span>&gt;true&lt;/<span class="kw">PublishTrimmed</span>&gt;
+  &lt;<span class="kw">TrimMode</span>&gt;partial&lt;/<span class="kw">TrimMode</span>&gt;
+&lt;/<span class="kw">PropertyGroup</span>&gt;</pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th><bdi>TrimMode</bdi></th><th>معنی</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><bdi>partial</bdi></td><td>فقط <bdi>Assembly</bdi>هایی که خودشان <bdi>Trim-compatible</bdi> علامت زده‌اند هرس می‌شوند (محافظه‌کارانه‌تر)</td></tr>
+            <tr><td><bdi>full</bdi></td><td>همه‌ی <bdi>Assembly</bdi>ها هرس می‌شوند (حجم کمتر، ریسک بیشتر)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>مشکل <bdi>Reflection</bdi></h4>
+
+      <p>
+        تحلیلگر هرس نمی‌تواند بفهمد کدی که با <bdi>Reflection</bdi> یا نام رشته‌ای به نوع‌ها دسترسی دارد، چه چیزی را لازم دارد. نتیجه: ممکن است چیزی حذف شود که در اجرا لازم بوده و برنامه خطای عجیب بدهد. برای همین هنگام انتشار <bdi>Trim Warnings</bdi> (با شناسه‌هایی مثل <code>IL2026</code> و <code>IL2070</code>) می‌دهد.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">C#</span>
+        </div>
+        <pre><span class="kw">using</span> System.Diagnostics.CodeAnalysis;
+
+<span class="cmt">// به تحلیلگر می‌گوییم این متد به عضوهای عمومی نوع ورودی نیاز دارد</span>
+<span class="kw">void</span> Show([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)] <span class="cls">Type</span> type)
+{
+    <span class="kw">foreach</span> (<span class="kw">var</span> p <span class="kw">in</span> type.GetProperties())
+        <span class="cls">Console</span>.WriteLine(p.Name);
+}</pre>
+      </div>
+
+      <ul>
+        <li>هشدارها را جدی بگیرید و پس از انتشار، برنامه را کامل تست کنید.</li>
+        <li>با <code>TrimmerRootAssembly</code> می‌توانید یک <bdi>Assembly</bdi> را از هرس معاف کنید.</li>
+        <li>برای <bdi>JSON</bdi> از <bdi>Source Generation</bdi> استفاده کنید تا <bdi>Reflection</bdi> لازم نباشد (بخش ۱۱).</li>
+        <li>کتابخانه‌ی خودتان را با <code>&lt;IsTrimmable&gt;true&lt;/IsTrimmable&gt;</code> علامت بزنید فقط وقتی مطمئن‌اید.</li>
+      </ul>
+
+      <h3><bdi>Single-file Publishing</bdi> (فایل منفرد)</h3>
+
+      <p>
+        همه‌ی <code>.dll</code>ها و وابستگی‌ها در یک فایل اجرایی واحد بسته‌بندی می‌شوند. برای تحویل ابزارهای خط فرمان بسیار راحت است.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">XML</span>
+        </div>
+        <pre>&lt;<span class="kw">PropertyGroup</span>&gt;
+  &lt;<span class="kw">RuntimeIdentifier</span>&gt;win-x64&lt;/<span class="kw">RuntimeIdentifier</span>&gt;
+  &lt;<span class="kw">SelfContained</span>&gt;true&lt;/<span class="kw">SelfContained</span>&gt;
+  &lt;<span class="kw">PublishSingleFile</span>&gt;true&lt;/<span class="kw">PublishSingleFile</span>&gt;
+  &lt;<span class="kw">PublishTrimmed</span>&gt;true&lt;/<span class="kw">PublishTrimmed</span>&gt;
+  &lt;<span class="kw">IncludeNativeLibrariesForSelfExtract</span>&gt;true&lt;/<span class="kw">IncludeNativeLibrariesForSelfExtract</span>&gt;
+&lt;/<span class="kw">PropertyGroup</span>&gt;</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="kw">dotnet</span> publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:PublishTrimmed=true
+<span class="cmt"># خروجی در bin/Release/net10.0/win-x64/publish/ </span></pre>
+      </div>
+
+      <ul>
+        <li><strong>کتابخانه‌های بومی:</strong> با <code>IncludeNativeLibrariesForSelfExtract</code> هنگام اجرا به یک پوشه‌ی موقت استخراج می‌شوند.</li>
+        <li><strong>مسیر برنامه:</strong> در حالت <bdi>Single-file</bdi> مقدار <code>Assembly.Location</code> خالی است؛ از <code>AppContext.BaseDirectory</code> استفاده کنید.</li>
+        <li><strong>فایل‌های پیکربندی:</strong> فایل‌هایی مثل <code>appsettings.json</code> داخل تک‌فایل نمی‌روند، مگر آنها را به‌عنوان <bdi>Embedded Resource</bdi> بسازید.</li>
+        <li><strong>ترکیب با <bdi>ReadyToRun</bdi>:</strong> برای شروع سریع‌تر، <code>PublishReadyToRun</code> را هم فعال کنید.</li>
+      </ul>
+
+      <h3>ترکیب گزینه‌ها</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>سناریو</th><th>گزینه‌ها</th><th>نتیجه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>سرور با <bdi>Runtime</bdi> نصب</td><td><bdi>Framework-dependent</bdi></td><td>کوچک‌ترین خروجی</td></tr>
+            <tr><td>ارسال به کاربر بدون نصب</td><td><bdi>Self-contained</bdi> + <bdi>Single-file</bdi></td><td>یک فایل مستقل</td></tr>
+            <tr><td>کاهش حجم</td><td><bdi>Self-contained</bdi> + <bdi>Trimmed</bdi></td><td>حجم کم‌تر؛ نیاز به تست بیشتر</td></tr>
+            <tr><td>شروع بسیار سریع و حافظه‌ی کم</td><td><bdi>Native AOT</bdi></td><td>بدون <bdi>Runtime</bdi>؛ محدودیت‌های <bdi>Reflection</bdi></td></tr>
+            <tr><td>بهبود شروع بدون محدودیت</td><td><bdi>ReadyToRun</bdi></td><td>حجم بیشتر، شروع سریع‌تر</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">Shell</span>
+        </div>
+        <pre><span class="cmt"># نمونه‌های دستوری</span>
+<span class="kw">dotnet</span> publish -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true
+<span class="kw">dotnet</span> publish -c Release -r win-x64   -p:PublishReadyToRun=true
+<span class="kw">dotnet</span> publish -c Release -r osx-arm64 -p:PublishAot=true</pre>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-label">توجه</span>
+        <p>
+          هرگز نسخه‌ی <bdi>Trimmed</bdi> یا <bdi>AOT</bdi> را بدون تست کامل منتشر نکنید. تست روی خروجی منتشرشده (نه فقط روی <code>dotnet run</code>) ضروری است، چون رفتار آنها با حالت عادی ممکن است فرق کند.
+        </p>
+      </div>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی پایان بخش ۰</span>
+        <p>
+          اکنون شما محیط توسعه، ساختار پروژه، ابزارهای ساخت و انتشار و سازوکار اجرای <bdi>C#</bdi> را می‌شناسید. در بخش ۱ وارد خود زبان می‌شویم: متغیرها، انواع داده، عملگرها و کنترل جریان برنامه.
+        </p>
+      </div>
+
+    </section>
+
+    <nav class="part-nav">
+      <span class="part-nav-btn disabled">
+        <span class="arrow">&#8594;</span>
+        قسمت قبلی
+      </span>
+      <a class="part-nav-btn home" href="index.html">
+        فهرست مطالب
+      </a>
+      <a class="part-nav-btn" href="part-01.html">
+        قسمت بعدی
+        <span class="arrow">&#8592;</span>
+      </a>
+    </nav>
+
+  </main>
+</div>
+
+<footer class="doc-footer">
+  <div class="footer-name">مهران غلامی مقدم</div>
+  <a class="author-link" href="https://github.com/Mehran00programmer" target="_blank" rel="noopener noreferrer" aria-label="گیت‌هاب مهران غلامی مقدم">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    github.com/Mehran00programmer
+  </a>
+</footer>
+
+<button class="back-to-top" type="button" aria-label="بازگشت به بالا">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 13V3"/>
+    <polyline points="3 8 8 3 13 8"/>
+  </svg>
+</button>
+
+<button class="theme-toggle" type="button" aria-label="تغییر تم">
+  <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 9.5A6 6 0 0 1 6.5 2 6 6 0 1 0 14 9.5z"/>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8" cy="8" r="3"/>
+    <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13"/>
+  </svg>
+</button>
+
+<script src="assets/app.js"></script>
+
+</body>
+</html>
